@@ -28,10 +28,18 @@ export const authService = {
   },
 
   login: async (data: LoginDto): Promise<AuthResponse> => {
-    // ApiService.login returns { user: User } directly (data extracted from ApiResponse)
+    // ApiService.login extracts data from ApiResponse, so response is { user: User }
     const response = await ApiService.login<{ user: User }>(data);
-    // Response is already { user: User }, so return it directly
-    return { user: response.user };
+    console.log('Login response:', response);
+    // Ensure we have the user object
+    if (response && typeof response === 'object' && 'user' in response) {
+      return { user: response.user };
+    }
+    // If response is the user directly (shouldn't happen but handle it)
+    if (response && 'id' in response && 'email' in response) {
+      return { user: response as User };
+    }
+    throw new Error('Invalid response format from login API');
   },
 
   logout: async (): Promise<void> => {
