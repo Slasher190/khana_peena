@@ -42,7 +42,6 @@ export default function RestaurantSettingsPage() {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    setValue,
   } = useForm<SettingsFormData>({
     resolver: zodResolver(settingsSchema),
   });
@@ -53,6 +52,7 @@ export default function RestaurantSettingsPage() {
       return;
     }
     loadRestaurant();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, user, router]);
 
   useEffect(() => {

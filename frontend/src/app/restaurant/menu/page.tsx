@@ -54,6 +54,7 @@ export default function MenuManagementPage() {
       return;
     }
     loadMenu();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, user, router]);
 
   const loadMenu = async () => {

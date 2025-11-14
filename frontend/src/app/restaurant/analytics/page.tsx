@@ -53,7 +53,7 @@ export default function RestaurantAnalyticsPage() {
       loadAnalytics();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [restaurant, period]);
+  }, [restaurant, period, loadAnalytics]);
 
   const loadRestaurant = async () => {
     try {

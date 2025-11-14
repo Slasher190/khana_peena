@@ -37,7 +37,6 @@ export default function RestaurantRegisterPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    setValue,
   } = useForm<RestaurantFormData>({
     resolver: zodResolver(restaurantSchema),
   });

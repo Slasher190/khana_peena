@@ -7,9 +7,8 @@ import { restaurantDashboardService } from '@/services';
 import { ApiService } from '@/services';
 import { Restaurant, Order, OrderStatus } from '@/types';
 import { useSocket } from '@/hooks/useSocket';
-import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
+import { Card, CardContent } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Input } from '@/components/atoms/Input';
 import {
   Package,
   CheckCircle,
@@ -62,6 +61,7 @@ export default function RestaurantOrdersPage() {
       return;
     }
     loadOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, user, router]);
 
   useEffect(() => {

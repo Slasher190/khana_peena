@@ -7,17 +7,14 @@ import { adminService } from '@/services';
 import { Restaurant, RestaurantStatus } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Input } from '@/components/atoms/Input';
-import { CheckCircle, XCircle, Clock, AlertCircle } from 'lucide-react';
+import { CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-const approvalSchema = z.object({
-  status: z.nativeEnum(RestaurantStatus),
-  rejectionReason: z.string().optional(),
-});
-
-type ApprovalFormData = z.infer<typeof approvalSchema>;
+interface ApprovalFormData {
+  status: RestaurantStatus;
+  rejectionReason?: string;
+}
 
 export default function AdminDashboardPage() {
   const router = useRouter();
