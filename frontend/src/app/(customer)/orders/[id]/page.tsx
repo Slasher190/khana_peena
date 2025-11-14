@@ -93,7 +93,7 @@ export default function OrderDetailPage() {
             <Package className="w-16 h-16 text-gray-400" />
           </div>
           <h3 className="text-xl font-bold text-gray-900 mb-2">Order not found</h3>
-          <p className="text-gray-600 mb-6">The order you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-6">The order you&apos;re looking for doesn&apos;t exist.</p>
           <Button variant="primary" onClick={() => router.push('/orders')}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Orders

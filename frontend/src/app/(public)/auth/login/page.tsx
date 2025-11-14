@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Input } from '@/components/atoms/Input';
 import { Button } from '@/components/atoms/Button';
 import Link from 'next/link';
-import { LogIn, Mail, Lock } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),

@@ -68,7 +68,7 @@ export default function RestaurantDetailPage() {
           <h3 className="text-xl font-bold text-gray-900 mb-2">
             Restaurant not found
           </h3>
-          <p className="text-gray-600 mb-6">The restaurant you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-6">The restaurant you&apos;re looking for doesn&apos;t exist.</p>
           <Button variant="primary" onClick={() => router.push('/')}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Go Back Home
