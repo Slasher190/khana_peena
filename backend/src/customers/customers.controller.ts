@@ -1,6 +1,7 @@
 import {
   Controller,
   Get,
+  Post,
   Put,
   Body,
   UseGuards,
@@ -9,6 +10,7 @@ import { CustomersService } from './customers.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
+import { CreateComplaintDto } from './dto/create-complaint.dto';
 import { AuthenticatedUser } from '../common/types/user.types';
 
 @Controller('customers')
@@ -35,6 +37,19 @@ export class CustomersController {
     @Body() changePasswordDto: ChangePasswordDto,
   ) {
     return this.customersService.changePassword(user.id, changePasswordDto);
+  }
+
+  @Post('complaints')
+  async createComplaint(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() createDto: CreateComplaintDto,
+  ) {
+    return this.customersService.createComplaint(user.id, createDto);
+  }
+
+  @Get('complaints')
+  async getMyComplaints(@CurrentUser() user: AuthenticatedUser) {
+    return this.customersService.getMyComplaints(user.id);
   }
 }
 

@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
+import { CreateComplaintDto } from './dto/create-complaint.dto';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -88,6 +89,62 @@ export class CustomersService {
     });
 
     return { message: 'Password changed successfully' };
+  }
+
+  async createComplaint(userId: string, createDto: CreateComplaintDto) {
+    // Validate order if provided
+    if (createDto.orderId) {
+      const order = await this.prisma.order.findUnique({
+        where: { id: createDto.orderId },
+      });
+
+      if (!order) {
+        throw new NotFoundException('Order not found');
+      }
+
+      if (order.customerId !== userId) {
+        throw new BadRequestException('Not authorized to file complaint for this order');
+      }
+    }
+
+    // Validate restaurant if provided
+    if (createDto.restaurantId) {
+      const restaurant = await this.prisma.restaurant.findUnique({
+        where: { id: createDto.restaurantId },
+      });
+
+      if (!restaurant) {
+        throw new NotFoundException('Restaurant not found');
+      }
+    }
+
+    return this.prisma.complaint.create({
+      data: {
+        userId,
+        orderId: createDto.orderId,
+        restaurantId: createDto.restaurantId,
+        subject: createDto.subject,
+        description: createDto.description,
+      },
+      include: {
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+          },
+        },
+      },
+    });
+  }
+
+  async getMyComplaints(userId: string) {
+    return this.prisma.complaint.findMany({
+      where: { userId },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
   }
 }
 
