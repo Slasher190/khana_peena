@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
+import { CustomersModule } from './customers/customers.module';
+import { RestaurantsModule } from './restaurants/restaurants.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -15,6 +17,8 @@ import { AppService } from './app.service';
     EventEmitterModule.forRoot(),
     PrismaModule,
     AuthModule,
+    CustomersModule,
+    RestaurantsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
