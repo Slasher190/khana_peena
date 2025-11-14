@@ -39,13 +39,10 @@ export default function OrderDetailPage() {
   });
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/auth/login?redirect=/orders');
-      return;
-    }
+    // Authentication is handled by layout
     loadOrder();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated, orderId, router]);
+  }, [orderId]);
 
   const loadOrder = async () => {
     try {

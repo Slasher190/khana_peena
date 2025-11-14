@@ -129,7 +129,10 @@ export default function CartPage() {
               <Button
                 variant="primary"
                 className="w-full"
-                onClick={() => router.push('/checkout')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  router.push('/checkout');
+                }}
               >
                 Proceed to Checkout
               </Button>

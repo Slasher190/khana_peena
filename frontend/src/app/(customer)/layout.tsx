@@ -19,7 +19,8 @@ export default function CustomerLayout({
 
   useEffect(() => {
     if (!isAuthenticated) {
-      router.push('/auth/login');
+      const currentPath = window.location.pathname;
+      router.push(`/auth/login?redirect=${encodeURIComponent(currentPath)}`);
       return;
     }
     if (user?.role !== 'CUSTOMER') {
@@ -28,8 +29,13 @@ export default function CustomerLayout({
     }
   }, [isAuthenticated, user, router]);
 
+  // Show loading state while checking auth
   if (!isAuthenticated || user?.role !== 'CUSTOMER') {
-    return null;
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+      </div>
+    );
   }
 
   return <>{children}</>;
