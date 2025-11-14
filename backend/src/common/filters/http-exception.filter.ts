@@ -7,9 +7,12 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { ExceptionResponse } from '../types/exception.types';
+import { LoggerService } from '../../logger/logger.service';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
+  constructor(private readonly loggerService: LoggerService) {}
+
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -30,6 +33,25 @@ export class HttpExceptionFilter implements ExceptionFilter {
         ? message
         : (message as ExceptionResponse).message || 'Internal server error';
 
+    // Get user from request if available
+    const user = (request as Request & { user?: { id: string; role: string } }).user;
+
+    // Log error to MongoDB
+    if (exception instanceof Error) {
+      this.loggerService.logError(
+        exception,
+        `HTTP ${status} ${request.method} ${request.url}`,
+        user?.id,
+        {
+          statusCode: status,
+          path: request.url,
+          method: request.method,
+          ipAddress: request.ip,
+          userAgent: request.get('user-agent'),
+        },
+      );
+    }
+
     response.status(status).json({
       success: false,
       statusCode: status,
@@ -39,4 +61,3 @@ export class HttpExceptionFilter implements ExceptionFilter {
     });
   }
 }
-

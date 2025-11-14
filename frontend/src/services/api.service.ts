@@ -75,6 +75,14 @@ export class ApiService {
     return response.data;
   }
 
+  static async rateMenuItem<T>(menuItemId: string, data: unknown): Promise<T> {
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.RATE_MENU_ITEM(menuItemId),
+      data,
+    );
+    return response.data;
+  }
+
   // ==================== Restaurants ====================
   static async getRestaurants<T>(params?: Record<string, string>): Promise<T> {
     const queryString = params
@@ -270,6 +278,47 @@ export class ApiService {
   static async getBusiestTimes<T>(restaurantId: string): Promise<T> {
     const response = await apiClient.get<ApiResponse<T>>(
       API_ENDPOINTS.ANALYTICS.BUSIEST_TIMES(restaurantId),
+    );
+    return response.data;
+  }
+
+  // ==================== Logs ====================
+  static async getLogs<T>(params?: Record<string, string>): Promise<T> {
+    const queryString = params
+      ? '?' + new URLSearchParams(params).toString()
+      : '';
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.LOGS.LIST + queryString,
+    );
+    return response.data;
+  }
+
+  static async getLogAnalytics<T>(params?: Record<string, string>): Promise<T> {
+    const queryString = params
+      ? '?' + new URLSearchParams(params).toString()
+      : '';
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.LOGS.ANALYTICS + queryString,
+    );
+    return response.data;
+  }
+
+  static async getRestaurantLogs<T>(params?: Record<string, string>): Promise<T> {
+    const queryString = params
+      ? '?' + new URLSearchParams(params).toString()
+      : '';
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.LOGS.RESTAURANT + queryString,
+    );
+    return response.data;
+  }
+
+  static async getRestaurantLogAnalytics<T>(params?: Record<string, string>): Promise<T> {
+    const queryString = params
+      ? '?' + new URLSearchParams(params).toString()
+      : '';
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.LOGS.RESTAURANT_ANALYTICS + queryString,
     );
     return response.data;
   }

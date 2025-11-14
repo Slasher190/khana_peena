@@ -15,6 +15,7 @@ import {
   TrendingUp,
   Plus,
   Settings,
+  Activity,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -150,6 +151,12 @@ export default function RestaurantDashboardPage() {
               <Button variant="outline" className="w-full sm:w-auto">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
+              </Button>
+            </Link>
+            <Link href="/restaurant/logs" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto">
+                <Activity className="h-4 w-4 mr-2" />
+                Activity Logs
               </Button>
             </Link>
           </div>

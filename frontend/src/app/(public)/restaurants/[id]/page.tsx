@@ -4,11 +4,12 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useParams, useRouter } from 'next/navigation';
 import { restaurantService } from '@/services';
-import { Restaurant, MenuItem } from '@/types';
+import { Restaurant, MenuItem, FoodType } from '@/types';
 import { MenuItemCard } from '@/components/molecules/MenuItemCard';
+import { VegNonVegFilter } from '@/components/molecules/VegNonVegFilter/VegNonVegFilter';
 import { Button } from '@/components/atoms/Button';
 import { Card, CardContent } from '@/components/atoms/Card';
-import { Star, MapPin, ShoppingCart, Clock, ArrowLeft } from 'lucide-react';
+import { Star, MapPin, ShoppingCart, Clock, ArrowLeft, UtensilsCrossed } from 'lucide-react';
 import { useCartStore } from '@/store/cart-store';
 import Image from 'next/image';
 
@@ -20,6 +21,7 @@ export default function RestaurantDetailPage() {
     (Restaurant & { menuItems: MenuItem[] }) | null
   >(null);
   const [loading, setLoading] = useState(true);
+  const [foodTypeFilter, setFoodTypeFilter] = useState<FoodType | 'ALL'>('ALL');
   const { getTotal, getItemCount, restaurantId: cartRestaurantId } =
     useCartStore();
 
@@ -78,7 +80,13 @@ export default function RestaurantDetailPage() {
     );
   }
 
-  const menuByCategory = restaurant.menuItems.reduce(
+  // Filter menu items by foodType
+  const filteredMenuItems = restaurant.menuItems.filter((item) => {
+    if (foodTypeFilter === 'ALL') return true;
+    return item.foodType === foodTypeFilter;
+  });
+
+  const menuByCategory = filteredMenuItems.reduce(
     (acc, item) => {
       const category = item.category || 'Other';
       if (!acc[category]) {
@@ -194,7 +202,13 @@ export default function RestaurantDetailPage() {
           transition={{ delay: 0.2 }}
           className="lg:col-span-2"
         >
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Menu</h2>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <h2 className="text-3xl font-bold text-gray-900">Menu</h2>
+            <VegNonVegFilter
+              selectedFilter={foodTypeFilter}
+              onFilterChange={setFoodTypeFilter}
+            />
+          </div>
           {Object.keys(menuByCategory).length === 0 ? (
             <Card>
               <CardContent className="p-12 text-center">

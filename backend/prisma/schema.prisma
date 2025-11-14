@@ -18,15 +18,26 @@ enum UserRole {
 
 enum CuisineType {
   INDIAN
+  SOUTH_INDIAN
+  NORTH_INDIAN
   CHINESE
   ITALIAN
   MEXICAN
   JAPANESE
+  KOREAN
   THAI
   AMERICAN
   CONTINENTAL
   FAST_FOOD
   DESSERTS
+  BAKERY
+  BEVERAGES
+}
+
+enum FoodType {
+  VEG
+  NON_VEG
+  EGG
 }
 
 enum RestaurantStatus {
@@ -73,6 +84,7 @@ model User {
   restaurant  Restaurant?
   orders      Order[]
   ratings     Rating[]
+  menuItemRatings MenuItemRating[]
   complaints  Complaint[]
 
   @@map("users")
@@ -115,12 +127,16 @@ model MenuItem {
   category    String
   imageUrl    String?
   isAvailable Boolean   @default(true)
+  foodType    FoodType  @default(VEG)
+  rating      Decimal   @default(0) @db.Decimal(3, 2)
+  totalRatings Int      @default(0)
   restaurantId String
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
   restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   orderItems  OrderItem[]
+  ratings     MenuItemRating[]
 
   @@map("menu_items")
 }
@@ -174,6 +190,22 @@ model Rating {
   restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
 
   @@map("ratings")
+}
+
+model MenuItemRating {
+  id          String   @id @default(uuid())
+  userId      String
+  menuItemId  String
+  rating      Int
+  comment     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  menuItem    MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, menuItemId])
+  @@map("menu_item_ratings")
 }
 
 model Complaint {

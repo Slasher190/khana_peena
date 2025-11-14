@@ -6,15 +6,26 @@ export enum UserRole {
 
 export enum CuisineType {
   INDIAN = 'INDIAN',
+  SOUTH_INDIAN = 'SOUTH_INDIAN',
+  NORTH_INDIAN = 'NORTH_INDIAN',
   CHINESE = 'CHINESE',
   ITALIAN = 'ITALIAN',
   MEXICAN = 'MEXICAN',
   JAPANESE = 'JAPANESE',
+  KOREAN = 'KOREAN',
   THAI = 'THAI',
   AMERICAN = 'AMERICAN',
   CONTINENTAL = 'CONTINENTAL',
   FAST_FOOD = 'FAST_FOOD',
   DESSERTS = 'DESSERTS',
+  BAKERY = 'BAKERY',
+  BEVERAGES = 'BEVERAGES',
+}
+
+export enum FoodType {
+  VEG = 'VEG',
+  NON_VEG = 'NON_VEG',
+  EGG = 'EGG',
 }
 
 export enum OrderStatus {
@@ -78,6 +89,9 @@ export interface MenuItem {
   category: string;
   imageUrl?: string | null;
   isAvailable: boolean;
+  foodType: FoodType;
+  rating: number;
+  totalRatings: number;
   restaurantId: string;
   createdAt: Date;
   updatedAt: Date;

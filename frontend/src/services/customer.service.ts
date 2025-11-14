@@ -21,6 +21,11 @@ interface CreateComplaintDto {
   description: string;
 }
 
+interface RateMenuItemDto {
+  rating: number;
+  comment?: string;
+}
+
 export const customerService = {
   getProfile: async (): Promise<User> => {
     return ApiService.getCustomerProfile<User>();
@@ -40,6 +45,10 @@ export const customerService = {
 
   createComplaint: async (data: CreateComplaintDto) => {
     return ApiService.createComplaint(data);
+  },
+
+  rateMenuItem: async (menuItemId: string, data: RateMenuItemDto) => {
+    return ApiService.rateMenuItem(menuItemId, data);
   },
 };
 

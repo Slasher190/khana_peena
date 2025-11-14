@@ -13,6 +13,7 @@ import { UserRole } from '@prisma/client';
 import { UserResponse, JwtPayload } from '../common/types/user.types';
 import { GoogleUser } from '../common/types/google.types';
 import { User } from '@prisma/client';
+import { LoggerService, LogType, LogLevel } from '../logger/logger.service';
 
 interface TokenResponse {
   access_token: string;
@@ -25,6 +26,7 @@ export class AuthService {
     private prisma: PrismaService,
     private jwtService: JwtService,
     private configService: ConfigService,
+    private loggerService: LoggerService,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<UserResponse> {
@@ -57,6 +59,14 @@ export class AuthService {
       },
     });
 
+    // Log user registration
+    await this.loggerService.logAnalytics(
+      'User registered',
+      user.id,
+      user.role,
+      { email: user.email, name: user.name },
+    );
+
     return user;
   }
 
@@ -74,12 +84,32 @@ export class AuthService {
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
+      await this.loggerService.log(
+        LogLevel.WARN,
+        LogType.AUTH,
+        'Failed login attempt - invalid password',
+        { email },
+      );
       throw new UnauthorizedException('Invalid credentials');
     }
 
     if (!user.isActive) {
+      await this.loggerService.log(
+        LogLevel.WARN,
+        LogType.AUTH,
+        'Failed login attempt - account deactivated',
+        { email, userId: user.id },
+      );
       throw new UnauthorizedException('Account is deactivated');
     }
+
+    // Log successful login
+    await this.loggerService.logAnalytics(
+      'User logged in',
+      user.id,
+      user.role,
+      { email: user.email },
+    );
 
     return this.generateTokens(user);
   }
@@ -111,6 +141,14 @@ export class AuthService {
         });
       }
     }
+
+    // Log Google login
+    await this.loggerService.logAnalytics(
+      'User logged in via Google',
+      user.id,
+      user.role,
+      { email: user.email, googleId: googleUser.googleId },
+    );
 
     return this.generateTokens(user);
   }

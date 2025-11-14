@@ -11,7 +11,9 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
+import { RateMenuItemDto } from './dto/rate-menu-item.dto';
 import type { AuthenticatedUser } from '../common/types/user.types';
+import { Param } from '@nestjs/common';
 
 @Controller('customers')
 @UseGuards(JwtAuthGuard)
@@ -50,6 +52,15 @@ export class CustomersController {
   @Get('complaints')
   async getMyComplaints(@CurrentUser() user: AuthenticatedUser) {
     return this.customersService.getMyComplaints(user.id);
+  }
+
+  @Post('menu-items/:menuItemId/rate')
+  async rateMenuItem(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('menuItemId') menuItemId: string,
+    @Body() rateDto: RateMenuItemDto,
+  ) {
+    return this.customersService.rateMenuItem(user.id, menuItemId, rateDto);
   }
 }
 

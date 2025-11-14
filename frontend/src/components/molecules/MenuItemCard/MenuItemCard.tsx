@@ -1,13 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MenuItem } from '@/types';
+import { MenuItem, FoodType } from '@/types';
 import { Card, CardContent } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Star, Leaf } from 'lucide-react';
 import Image from 'next/image';
 import { useCartStore } from '@/store/cart-store';
+import { RateMenuItemModal } from '@/components/molecules/RateMenuItemModal/RateMenuItemModal';
+import { useAuthStore } from '@/store/auth-store';
 
 interface MenuItemCardProps {
   menuItem: MenuItem;
@@ -21,6 +23,8 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   delay = 0,
 }) => {
   const { items, addItem, updateQuantity } = useCartStore();
+  const { isAuthenticated } = useAuthStore();
+  const [isRatingModalOpen, setIsRatingModalOpen] = useState(false);
   const cartItem = items.find((item) => item.menuItem.id === menuItem.id);
   const quantity = cartItem?.quantity || 0;
 
@@ -86,14 +90,79 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               </div>
             )}
             <div className="flex-1 min-w-0">
-              <h4 className="font-semibold text-gray-900 text-lg mb-1">
-                {menuItem.name}
-              </h4>
+              <div className="flex items-start justify-between gap-2 mb-1">
+                <h4 className="font-semibold text-gray-900 text-lg flex-1">
+                  {menuItem.name}
+                </h4>
+                {/* Veg/Non-Veg Tag */}
+                <div
+                  className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold shrink-0 ${
+                    menuItem.foodType === FoodType.VEG
+                      ? 'bg-green-100 text-green-700 border border-green-300'
+                      : menuItem.foodType === FoodType.NON_VEG
+                      ? 'bg-red-100 text-red-700 border border-red-300'
+                      : 'bg-yellow-100 text-yellow-700 border border-yellow-300'
+                  }`}
+                >
+                  {menuItem.foodType === FoodType.VEG ? (
+                    <Leaf className="h-3 w-3" />
+                  ) : (
+                    <span className="w-3 h-3 rounded-full bg-current"></span>
+                  )}
+                  <span>
+                    {menuItem.foodType === FoodType.VEG
+                      ? 'VEG'
+                      : menuItem.foodType === FoodType.NON_VEG
+                      ? 'NON-VEG'
+                      : 'EGG'}
+                  </span>
+                </div>
+              </div>
               {menuItem.description && (
                 <p className="text-sm text-gray-600 mt-1 line-clamp-2">
                   {menuItem.description}
                 </p>
               )}
+              {/* Rating */}
+              <div className="flex items-center gap-2 mt-2">
+                {menuItem.totalRatings > 0 ? (
+                  <>
+                    <div className="flex items-center gap-1">
+                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      <span className="text-sm font-semibold text-gray-900">
+                        {Number(menuItem.rating).toFixed(1)}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        ({menuItem.totalRatings})
+                      </span>
+                    </div>
+                    {isAuthenticated && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsRatingModalOpen(true);
+                        }}
+                        className="text-xs text-orange-600 hover:text-orange-700 font-medium underline"
+                      >
+                        Rate
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  isAuthenticated && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsRatingModalOpen(true);
+                      }}
+                      className="text-xs text-gray-600 hover:text-orange-600 font-medium flex items-center gap-1"
+                    >
+                      <Star className="h-3 w-3" />
+                      Be the first to rate
+                    </button>
+                  )
+                )}
+              </div>
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-3 gap-3">
                 <p className="text-lg font-bold text-gray-900">
                   ₹{Number(menuItem.price).toFixed(2)}
@@ -136,6 +205,15 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
           </div>
         </CardContent>
       </Card>
+      <RateMenuItemModal
+        isOpen={isRatingModalOpen}
+        onClose={() => setIsRatingModalOpen(false)}
+        menuItem={menuItem}
+        onRated={() => {
+          // Trigger a refresh of the menu item data
+          // The parent component should handle this if needed
+        }}
+      />
     </motion.div>
   );
 };

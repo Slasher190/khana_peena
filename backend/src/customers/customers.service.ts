@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
+import { RateMenuItemDto } from './dto/rate-menu-item.dto';
 import { Complaint, Prisma } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
@@ -150,6 +151,73 @@ export class CustomersService {
         },
       },
     });
+  }
+
+  async rateMenuItem(
+    userId: string,
+    menuItemId: string,
+    rateDto: RateMenuItemDto,
+  ) {
+    // Check if menu item exists
+    const menuItem = await this.prisma.menuItem.findUnique({
+      where: { id: menuItemId },
+    });
+
+    if (!menuItem) {
+      throw new NotFoundException('Menu item not found');
+    }
+
+    // Check if user has already rated this item
+    const existingRating = await this.prisma.menuItemRating.findUnique({
+      where: {
+        userId_menuItemId: {
+          userId,
+          menuItemId,
+        },
+      },
+    });
+
+    let rating;
+    if (existingRating) {
+      // Update existing rating
+      rating = await this.prisma.menuItemRating.update({
+        where: { id: existingRating.id },
+        data: {
+          rating: rateDto.rating,
+          comment: rateDto.comment,
+        },
+      });
+    } else {
+      // Create new rating
+      rating = await this.prisma.menuItemRating.create({
+        data: {
+          userId,
+          menuItemId,
+          rating: rateDto.rating,
+          comment: rateDto.comment,
+        },
+      });
+    }
+
+    // Recalculate menu item average rating
+    const allRatings = await this.prisma.menuItemRating.findMany({
+      where: { menuItemId },
+      select: { rating: true },
+    });
+
+    const totalRatings = allRatings.length;
+    const averageRating =
+      allRatings.reduce((sum, r) => sum + r.rating, 0) / totalRatings;
+
+    await this.prisma.menuItem.update({
+      where: { id: menuItemId },
+      data: {
+        rating: averageRating,
+        totalRatings: totalRatings,
+      },
+    });
+
+    return rating;
   }
 
   async getMyComplaints(userId: string): Promise<Complaint[]> {

@@ -4,10 +4,12 @@ import {
   IsNumber,
   IsBoolean,
   IsOptional,
+  IsEnum,
   Min,
   MinLength,
   MaxLength,
 } from 'class-validator';
+import { FoodType } from '@prisma/client';
 
 export class CreateMenuItemDto {
   @IsString()
@@ -39,5 +41,9 @@ export class CreateMenuItemDto {
   @IsBoolean()
   @IsOptional()
   isAvailable?: boolean;
+
+  @IsEnum(FoodType)
+  @IsOptional()
+  foodType?: FoodType;
 }
 

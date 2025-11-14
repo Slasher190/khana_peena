@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
 import { CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import Link from 'next/link';
 
 interface ApprovalFormData {
   status: RestaurantStatus;
@@ -95,7 +96,14 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">Admin Dashboard</h1>
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+        <Link href="/admin/logs">
+          <Button variant="outline">
+            View System Logs
+          </Button>
+        </Link>
+      </div>
 
       <div className="mb-6">
         <h2 className="text-2xl font-semibold text-gray-900 mb-2">

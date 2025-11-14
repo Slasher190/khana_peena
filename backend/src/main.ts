@@ -5,6 +5,8 @@ import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { LoggingInterceptor } from './logger/interceptors/logging.interceptor';
+import { LoggerService } from './logger/logger.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -35,9 +37,15 @@ async function bootstrap() {
     }),
   );
 
+  // Get logger service for dependency injection
+  const loggerService = app.get(LoggerService);
+
   // Global filters and interceptors
-  app.useGlobalFilters(new HttpExceptionFilter());
-  app.useGlobalInterceptors(new TransformInterceptor());
+  app.useGlobalFilters(new HttpExceptionFilter(loggerService));
+  app.useGlobalInterceptors(
+    new LoggingInterceptor(loggerService),
+    new TransformInterceptor(),
+  );
 
   const port = configService.get<number>('PORT', 3000);
   await app.listen(port);

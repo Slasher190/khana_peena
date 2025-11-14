@@ -10,6 +10,8 @@ import { AdminModule } from './admin/admin.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { WebSocketModule } from './websocket/websocket.module';
 import { AuditModule } from './common/audit/audit.module';
+import { LoggerModule } from './logger/logger.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -29,6 +31,8 @@ import { AppService } from './app.service';
     AnalyticsModule,
     WebSocketModule,
     AuditModule,
+    LoggerModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

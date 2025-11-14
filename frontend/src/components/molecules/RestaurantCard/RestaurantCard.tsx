@@ -2,14 +2,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Restaurant } from '@/types';
+import { Restaurant, MenuItem, FoodType } from '@/types';
 import { Card, CardContent, CardFooter } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Star, MapPin, Clock } from 'lucide-react';
+import { Star, MapPin, Clock, Leaf } from 'lucide-react';
 import Image from 'next/image';
 
 interface RestaurantCardProps {
-  restaurant: Restaurant;
+  restaurant: Restaurant & { menuItems?: MenuItem[] };
   onClick?: () => void;
   delay?: number;
 }
@@ -19,6 +19,13 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({
   onClick,
   delay = 0,
 }) => {
+  // Determine veg/non-veg availability from menu items if available
+  const hasVeg = restaurant.menuItems
+    ? restaurant.menuItems.some((item) => item.foodType === FoodType.VEG)
+    : true; // Default to true if we don't have menu items data
+  const hasNonVeg = restaurant.menuItems
+    ? restaurant.menuItems.some((item) => item.foodType === FoodType.NON_VEG)
+    : true; // Default to true if we don't have menu items data
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -88,10 +95,25 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({
               <span className="text-gray-600">30-45 min</span>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="px-3 py-1 bg-gradient-to-br from-orange-100 to-red-100 text-orange-700 rounded-lg text-xs font-semibold">
               {restaurant.cuisineType}
             </span>
+            {/* Veg/Non-Veg Indicators */}
+            <div className="flex items-center gap-2">
+              {hasVeg && (
+                <div className="flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 rounded-lg text-xs font-semibold border border-green-300">
+                  <Leaf className="h-3 w-3" />
+                  <span>Veg</span>
+                </div>
+              )}
+              {hasNonVeg && (
+                <div className="flex items-center gap-1 px-2 py-1 bg-red-100 text-red-700 rounded-lg text-xs font-semibold border border-red-300">
+                  <span className="w-3 h-3 rounded-full bg-current"></span>
+                  <span>Non-Veg</span>
+                </div>
+              )}
+            </div>
           </div>
         </CardContent>
         <CardFooter className="p-6 pt-0">
