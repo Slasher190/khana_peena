@@ -2,13 +2,13 @@ import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/commo
 import { PrismaService } from '../prisma/prisma.service';
 import { PaymentStatus, OrderStatus } from '@prisma/client';
 
-interface RevenueStats {
+export interface RevenueStats {
   total: number;
   period: string;
   count: number;
 }
 
-interface DishStats {
+export interface DishStats {
   menuItemId: string;
   name: string;
   quantity: number;
@@ -16,7 +16,7 @@ interface DishStats {
   orderCount: number;
 }
 
-interface TimeStats {
+export interface TimeStats {
   hour: number;
   orderCount: number;
   revenue: number;

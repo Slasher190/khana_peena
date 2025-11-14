@@ -14,7 +14,8 @@ import { PrismaModule } from '../prisma/prisma.module';
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
-      useFactory: (configService: ConfigService): { secret: string; signOptions: { expiresIn: string } } => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      useFactory: (configService: ConfigService): any => {
         return {
           secret: configService.get<string>('JWT_SECRET') || 'default-secret',
           signOptions: {
