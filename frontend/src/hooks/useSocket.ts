@@ -31,12 +31,20 @@ export const useSocket = (options: UseSocketOptions = {}) => {
 
     // Set up listeners with ref callbacks to avoid stale closures
     if (callbacksRef.current.onOrderStatusUpdate) {
+      // Listen to both event formats for compatibility
+      socket.on('order:status:updated', (data) => {
+        callbacksRef.current.onOrderStatusUpdate?.(data);
+      });
       socket.on('order.status.updated', (data) => {
         callbacksRef.current.onOrderStatusUpdate?.(data);
       });
     }
 
     if (callbacksRef.current.onOrderCreated) {
+      // Listen to both event formats for compatibility
+      socket.on('order:new', (data) => {
+        callbacksRef.current.onOrderCreated?.(data);
+      });
       socket.on('order.created', (data) => {
         callbacksRef.current.onOrderCreated?.(data);
       });
@@ -44,7 +52,9 @@ export const useSocket = (options: UseSocketOptions = {}) => {
 
     // Cleanup on unmount
     return () => {
+      socket.off('order:status:updated');
       socket.off('order.status.updated');
+      socket.off('order:new');
       socket.off('order.created');
     };
   }, [enabled, isAuthenticated]);
