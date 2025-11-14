@@ -10,7 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { UserRole } from '@prisma/client';
-import { UserResponse } from '../common/types/user.types';
+import { UserResponse, JwtPayload } from '../common/types/user.types';
 import { GoogleUser } from '../common/types/google.types';
 import { User } from '@prisma/client';
 
@@ -119,10 +119,11 @@ export class AuthService {
     const payload = { 
       sub: user.id, 
       email: user.email, 
-      role: user.role as string 
+      role: String(user.role)
     };
 
-    const accessToken = this.jwtService.sign(payload, {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const accessToken = this.jwtService.sign(payload as any, {
       expiresIn: this.configService.get<string>('JWT_EXPIRES_IN', '7d'),
     });
 
