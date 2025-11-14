@@ -6,13 +6,13 @@ import { PrismaClient, OrderStatus, PaymentStatus } from '@prisma/client';
 export async function seedOrders(
   prisma: PrismaClient,
   customers: Array<{ id: string }>,
-  restaurants: Array<{ id: string }>,
-  menuItems: Array<{ id: string; restaurantId: string; price: number }>,
+  restaurants: Array<{ id: string; city: string }>,
+  menuItems: Array<{ id: string; restaurantId: string; price: { toNumber: () => number } }>,
 ) {
   console.log('🌱 Seeding orders...');
 
-  const orders = [];
-  const orderItems = [];
+  const orders: Array<{ id: string; restaurantId: string }> = [];
+  const orderItems: Array<unknown> = [];
 
   // Create orders for different customers
   for (let i = 0; i < Math.min(10, customers.length); i++) {
@@ -31,7 +31,7 @@ export async function seedOrders(
 
     // Calculate total amount
     const totalAmount = selectedItems.reduce(
-      (sum, item) => sum + Number(item.price) * (Math.floor(Math.random() * 2) + 1),
+      (sum, item) => sum + item.price.toNumber() * (Math.floor(Math.random() * 2) + 1),
       0,
     );
 
@@ -82,7 +82,7 @@ export async function seedOrders(
           orderId: order.id,
           menuItemId: menuItem.id,
           quantity,
-          price: menuItem.price,
+          price: menuItem.price.toNumber(),
         },
       });
       orderItems.push(orderItem);

@@ -10,7 +10,7 @@ export async function seedRatings(
 ) {
   console.log('🌱 Seeding ratings...');
 
-  const ratings = [];
+  const ratings: Array<unknown> = [];
   const comments = [
     'Great food and fast delivery!',
     'Amazing taste, will order again.',

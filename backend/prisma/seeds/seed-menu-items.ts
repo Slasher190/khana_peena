@@ -257,7 +257,7 @@ export async function seedMenuItems(
     ],
   };
 
-  const createdMenuItems = [];
+  const createdMenuItems: Array<{ id: string; restaurantId: string; price: { toNumber: () => number } }> = [];
   for (const restaurant of restaurants) {
     const menuItems = menuItemsByRestaurant[restaurant.name] || [];
     for (const item of menuItems) {

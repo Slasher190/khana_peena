@@ -121,7 +121,7 @@ export async function seedRestaurants(
     },
   ];
 
-  const createdRestaurants = [];
+  const createdRestaurants: Array<{ id: string; name: string; city: string }> = [];
   for (const restaurantData of restaurantsData) {
     if (!restaurantData.ownerId) continue;
 

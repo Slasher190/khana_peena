@@ -10,7 +10,7 @@ export async function seedComplaints(
 ) {
   console.log('🌱 Seeding complaints...');
 
-  const complaints = [];
+  const complaints: Array<unknown> = [];
   const complaintSubjects = [
     'Late Delivery',
     'Wrong Order',

@@ -58,7 +58,7 @@ export async function seedUsers(prisma: PrismaClient) {
     },
   ];
 
-  const createdCustomers = [];
+  const createdCustomers: Array<{ id: string }> = [];
   for (const customer of customers) {
     const user = await prisma.user.upsert({
       where: { email: customer.email },
@@ -102,7 +102,7 @@ export async function seedUsers(prisma: PrismaClient) {
     },
   ];
 
-  const createdRestaurantOwners = [];
+  const createdRestaurantOwners: Array<{ id: string }> = [];
   for (const owner of restaurantOwners) {
     const user = await prisma.user.upsert({
       where: { email: owner.email },
