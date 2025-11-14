@@ -28,6 +28,20 @@ export async function seedRestaurants(
 ) {
   console.log('🌱 Seeding restaurants...');
 
+  // Check if restaurants already exist
+  const existingRestaurants = await prisma.restaurant.findMany({
+    where: {
+      ownerId: {
+        in: restaurantOwners.map((owner) => owner.id),
+      },
+    },
+  });
+
+  if (existingRestaurants.length > 0) {
+    console.log(`ℹ️  ${existingRestaurants.length} restaurants already exist, skipping restaurant seeding...`);
+    return existingRestaurants as Array<{ id: string; name: string; city: string }>;
+  }
+
   const restaurantsData: RestaurantData[] = [
     {
       name: 'Spice Garden',

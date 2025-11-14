@@ -259,6 +259,17 @@ export async function seedMenuItems(
 
   const createdMenuItems: Array<{ id: string; restaurantId: string; price: { toNumber: () => number } }> = [];
   for (const restaurant of restaurants) {
+    // Check if menu items already exist for this restaurant
+    const existingMenuItems = await prisma.menuItem.findMany({
+      where: { restaurantId: restaurant.id },
+    });
+
+    if (existingMenuItems.length > 0) {
+      console.log(`ℹ️  Menu items already exist for ${restaurant.name}, skipping...`);
+      createdMenuItems.push(...existingMenuItems);
+      continue;
+    }
+
     const menuItems = menuItemsByRestaurant[restaurant.name] || [];
     for (const item of menuItems) {
       const menuItem = await prisma.menuItem.create({

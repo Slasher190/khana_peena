@@ -9,6 +9,26 @@ const SALT_ROUNDS = 10;
 export async function seedUsers(prisma: PrismaClient) {
   console.log('🌱 Seeding users...');
 
+  // Check if admin already exists
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: 'admin@khanapeena.com' },
+  });
+
+  if (existingAdmin) {
+    console.log('ℹ️  Admin user already exists, skipping user seeding...');
+    const customers = await prisma.user.findMany({
+      where: { role: UserRole.CUSTOMER },
+    });
+    const restaurantOwners = await prisma.user.findMany({
+      where: { role: UserRole.RESTAURANT },
+    });
+    return {
+      admin: existingAdmin,
+      customers,
+      restaurantOwners,
+    };
+  }
+
   const hashedPassword = await bcrypt.hash('password123', SALT_ROUNDS);
 
   // Admin user

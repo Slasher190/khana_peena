@@ -11,6 +11,27 @@ export async function seedOrders(
 ) {
   console.log('🌱 Seeding orders...');
 
+  // Check if orders already exist
+  const existingOrders = await prisma.order.findMany({
+    where: {
+      customerId: {
+        in: customers.map((c) => c.id),
+      },
+    },
+  });
+
+  if (existingOrders.length > 0) {
+    console.log(`ℹ️  ${existingOrders.length} orders already exist, skipping order seeding...`);
+    const orderItems = await prisma.orderItem.findMany({
+      where: {
+        orderId: {
+          in: existingOrders.map((o) => o.id),
+        },
+      },
+    });
+    return { orders: existingOrders, orderItems };
+  }
+
   const orders: Array<{ id: string; restaurantId: string }> = [];
   const orderItems: Array<unknown> = [];
 

@@ -10,6 +10,20 @@ export async function seedRatings(
 ) {
   console.log('🌱 Seeding ratings...');
 
+  // Check if ratings already exist
+  const existingRatings = await prisma.rating.findMany({
+    where: {
+      customerId: {
+        in: customers.map((c) => c.id),
+      },
+    },
+  });
+
+  if (existingRatings.length > 0) {
+    console.log(`ℹ️  ${existingRatings.length} ratings already exist, skipping rating seeding...`);
+    return existingRatings;
+  }
+
   const ratings: Array<unknown> = [];
   const comments = [
     'Great food and fast delivery!',
