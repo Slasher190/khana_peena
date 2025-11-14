@@ -41,7 +41,7 @@ export default function RestaurantDetailPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 bg-white min-h-screen">
         <div className="flex justify-center items-center py-20">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
         </div>
@@ -51,9 +51,16 @@ export default function RestaurantDetailPage() {
 
   if (!restaurant) {
     return (
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 bg-white min-h-screen">
         <div className="text-center py-20">
           <p className="text-gray-500 text-lg">Restaurant not found</p>
+          <Button
+            variant="primary"
+            className="mt-4"
+            onClick={() => router.push('/')}
+          >
+            Go Back Home
+          </Button>
         </div>
       </div>
     );
@@ -76,7 +83,7 @@ export default function RestaurantDetailPage() {
   const hasItems = cartItemCount > 0 && cartRestaurantId === restaurantId;
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 bg-white min-h-screen">
       <div className="mb-8">
         <div className="relative h-64 w-full rounded-lg overflow-hidden mb-6">
           {restaurant.imageUrl ? (
