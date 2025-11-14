@@ -1,5 +1,5 @@
 import { OrderStatus } from '@prisma/client';
-import { BaseDomainEvent } from '@/common/events/base-event';
+import { BaseDomainEvent } from '../../common/events/base-event';
 
 /**
  * Domain event emitted when an order status is updated

@@ -1,4 +1,4 @@
-import { BaseDomainEvent } from '@/common/events/base-event';
+import { BaseDomainEvent } from '../../common/events/base-event';
 
 /**
  * Domain event emitted when a payment is completed
