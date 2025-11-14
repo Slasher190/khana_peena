@@ -35,7 +35,7 @@ type PasswordFormData = z.infer<typeof passwordSchema>;
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { isAuthenticated, setUser } = useAuthStore();
+  const { isAuthenticated, fetchUser } = useAuthStore();
   const [profile, setProfile] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'profile' | 'password' | 'complaints'>('profile');
@@ -91,7 +91,8 @@ export default function ProfilePage() {
     try {
       const updated = await customerService.updateProfile(data);
       setProfile(updated);
-      setUser(updated);
+      // Fetch user from backend to sync with cookie
+      await fetchUser();
       alert('Profile updated successfully!');
     } catch (error) {
       console.error('Error updating profile:', error);

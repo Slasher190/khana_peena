@@ -29,7 +29,7 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { setUser, isAuthenticated } = useAuthStore();
+  const { fetchUser, isAuthenticated } = useAuthStore();
 
   const {
     register,
@@ -50,13 +50,15 @@ export default function RegisterPage() {
 
   const onSubmit = async (data: RegisterFormData) => {
     try {
-      const response = await authService.register({
+      await authService.register({
         name: data.name,
         email: data.email,
         password: data.password,
         role: data.role,
       });
-      setUser(response.user);
+      // User data is now stored in http-only cookie by backend
+      // Fetch user from backend to ensure cookie is set
+      await fetchUser();
       router.push('/');
     } catch (error) {
       console.error('Registration error:', error);

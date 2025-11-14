@@ -14,16 +14,9 @@ export const Header: React.FC = () => {
   const cartItemCount = getItemCount();
 
   const handleLogout = async () => {
-    try {
-      const { authService } = await import('@/services/index');
-      await authService.logout();
-      logout();
-      window.location.href = '/';
-    } catch (error) {
-      console.error('Logout error:', error);
-      logout();
-      window.location.href = '/';
-    }
+    // logout() method in store already calls authService.logout()
+    await logout();
+    window.location.href = '/';
   };
 
   return (

@@ -47,8 +47,9 @@ export const authService = {
   },
 
   getProfile: async (): Promise<User> => {
+    // ApiService.getProfile already extracts data from ApiResponse
     const response = await ApiService.getProfile<{ user: User }>();
-    return (response as ApiResponse<{ user: User }>).data.user;
+    return response.user;
   },
 };
 

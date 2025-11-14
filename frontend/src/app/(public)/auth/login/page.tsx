@@ -22,7 +22,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { setUser, isAuthenticated } = useAuthStore();
+  const { fetchUser, isAuthenticated } = useAuthStore();
   const redirect = searchParams.get('redirect') || '/';
 
   const {
@@ -43,7 +43,9 @@ export default function LoginPage() {
     try {
       const response = await authService.login(data);
       if (response && response.user) {
-        setUser(response.user);
+        // User data is now stored in http-only cookie by backend
+        // Fetch user from backend to ensure cookie is set
+        await fetchUser();
         router.push(redirect);
       } else {
         throw new Error('Invalid response from server');

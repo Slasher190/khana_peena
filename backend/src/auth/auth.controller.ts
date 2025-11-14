@@ -108,11 +108,27 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(AuthGuard('jwt'))
-  async getProfile(@Req() req: AuthenticatedRequest) {
-    return {
+  async getProfile(@Req() req: AuthenticatedRequest, @Res() res: Response) {
+    const user = req.user;
+    
+    // Set user data in http-only cookie for additional security
+    res.cookie('user_data', JSON.stringify({
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      avatar: user.avatar,
+    }), {
+      httpOnly: true,
+      secure: this.configService.get<string>('NODE_ENV') === 'production',
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+
+    return res.json({
       success: true,
-      data: { user: req.user },
-    };
+      data: { user },
+    });
   }
 }
 

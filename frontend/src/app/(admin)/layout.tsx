@@ -15,9 +15,11 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, user, isLoading } = useAuthStore();
 
   useEffect(() => {
+    if (isLoading) return; // Wait for auth check to complete
+    
     if (!isAuthenticated) {
       router.push('/auth/login');
       return;
@@ -26,10 +28,14 @@ export default function AdminLayout({
       router.push('/');
       return;
     }
-  }, [isAuthenticated, user, router]);
+  }, [isAuthenticated, user, isLoading, router]);
 
-  if (!isAuthenticated || user?.role !== 'ADMIN') {
-    return null;
+  if (isLoading || !isAuthenticated || user?.role !== 'ADMIN') {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+      </div>
+    );
   }
 
   return <>{children}</>;
