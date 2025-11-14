@@ -7,7 +7,9 @@ import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class CustomersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
+
+  // Complaint management methods
 
   async getProfile(userId: string) {
     const user = await this.prisma.user.findUnique({
