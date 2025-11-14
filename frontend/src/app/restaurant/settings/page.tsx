@@ -207,7 +207,7 @@ export default function RestaurantSettingsPage() {
                 <textarea
                   {...register('description')}
                   rows={4}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors placeholder:text-gray-400 placeholder:opacity-100"
+                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors placeholder:text-gray-400 placeholder:opacity-100 text-gray-900 bg-white"
                   placeholder="Describe your restaurant..."
                 />
                 {errors.description && (
