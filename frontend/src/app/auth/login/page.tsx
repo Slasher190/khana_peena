@@ -116,7 +116,8 @@ export default function LoginPage() {
                 variant="outline"
                 className="w-full mt-4"
                 onClick={() => {
-                  window.location.href = 'http://localhost:4000/api/auth/google';
+                  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+                  window.location.href = `${apiUrl}/api/auth/google`;
                 }}
               >
                 <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24">

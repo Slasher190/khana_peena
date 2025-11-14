@@ -154,7 +154,7 @@ export default function RestaurantOrdersPage() {
       </div>
 
       {/* Status Filter */}
-      <div className="mb-6 flex gap-2 flex-wrap">
+      <div className="mb-6 flex gap-2 flex-wrap overflow-x-auto pb-2">
         <Button
           variant={statusFilter === 'ALL' ? 'primary' : 'outline'}
           size="sm"
@@ -194,7 +194,7 @@ export default function RestaurantOrdersPage() {
             return (
               <Card key={order.id}>
                 <CardContent className="p-6">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <h3 className="text-lg font-semibold text-gray-900">
@@ -228,12 +228,13 @@ export default function RestaurantOrdersPage() {
                         {new Date(order.createdAt).toLocaleString()}
                       </p>
                     </div>
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       {nextStatus && (
                         <Button
                           variant="primary"
                           size="sm"
                           onClick={() => handleStatusUpdate(order.id, nextStatus)}
+                          className="w-full sm:w-auto"
                         >
                           Mark as {statusConfig[nextStatus].label}
                         </Button>
@@ -244,6 +245,7 @@ export default function RestaurantOrdersPage() {
                         onClick={() =>
                           router.push(`/restaurant/orders/${order.id}`)
                         }
+                        className="w-full sm:w-auto"
                       >
                         View Details
                       </Button>

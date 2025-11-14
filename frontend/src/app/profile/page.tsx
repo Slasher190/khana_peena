@@ -139,10 +139,10 @@ export default function ProfilePage() {
         <h1 className="text-3xl font-bold text-gray-900 mb-8">My Profile</h1>
 
         {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-gray-200">
+        <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-200 overflow-x-auto">
           <button
             onClick={() => setActiveTab('profile')}
-            className={`px-4 py-2 font-medium transition-colors ${
+            className={`px-3 sm:px-4 py-2 font-medium transition-colors whitespace-nowrap ${
               activeTab === 'profile'
                 ? 'text-orange-500 border-b-2 border-orange-500'
                 : 'text-gray-600 hover:text-gray-900'
@@ -153,7 +153,7 @@ export default function ProfilePage() {
           </button>
           <button
             onClick={() => setActiveTab('password')}
-            className={`px-4 py-2 font-medium transition-colors ${
+            className={`px-3 sm:px-4 py-2 font-medium transition-colors whitespace-nowrap ${
               activeTab === 'password'
                 ? 'text-orange-500 border-b-2 border-orange-500'
                 : 'text-gray-600 hover:text-gray-900'
@@ -164,7 +164,7 @@ export default function ProfilePage() {
           </button>
           <button
             onClick={() => setActiveTab('complaints')}
-            className={`px-4 py-2 font-medium transition-colors ${
+            className={`px-3 sm:px-4 py-2 font-medium transition-colors whitespace-nowrap ${
               activeTab === 'complaints'
                 ? 'text-orange-500 border-b-2 border-orange-500'
                 : 'text-gray-600 hover:text-gray-900'

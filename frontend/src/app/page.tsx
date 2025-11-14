@@ -52,7 +52,7 @@ export default function HomePage() {
       </div>
 
       <form onSubmit={handleSearch} className="mb-8">
-        <div className="flex gap-4">
+        <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <Input
               type="text"
@@ -62,7 +62,7 @@ export default function HomePage() {
               className="w-full"
             />
           </div>
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="primary" className="w-full sm:w-auto">
             <Search className="h-4 w-4 mr-2" />
             Search
           </Button>

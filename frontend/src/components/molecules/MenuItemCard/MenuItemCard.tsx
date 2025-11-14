@@ -57,9 +57,9 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   return (
     <Card>
       <CardContent className="p-4">
-        <div className="flex gap-4">
+        <div className="flex flex-col sm:flex-row gap-4">
           {menuItem.imageUrl && (
-            <div className="relative h-24 w-24 flex-shrink-0 rounded-lg overflow-hidden">
+            <div className="relative h-32 sm:h-24 w-full sm:w-24 flex-shrink-0 rounded-lg overflow-hidden">
               <Image
                 src={menuItem.imageUrl}
                 alt={menuItem.name}
@@ -75,7 +75,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
                 {menuItem.description}
               </p>
             )}
-            <div className="flex items-center justify-between mt-3">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-3 gap-3">
               <p className="text-lg font-bold text-gray-900">
                 ₹{Number(menuItem.price).toFixed(2)}
               </p>
@@ -102,6 +102,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
                   size="sm"
                   variant="outline"
                   onClick={() => addItem(menuItem, restaurantId)}
+                  className="w-full sm:w-auto"
                 >
                   <Plus className="h-4 w-4 mr-1" />
                   Add

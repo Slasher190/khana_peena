@@ -125,16 +125,17 @@ export default function RestaurantAnalyticsPage() {
         </Link>
       </div>
 
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Analytics</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Analytics</h1>
           <p className="text-gray-600 mt-1">{restaurant.name}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 w-full sm:w-auto">
           <Button
             variant={period === 'weekly' ? 'primary' : 'outline'}
             size="sm"
             onClick={() => setPeriod('weekly')}
+            className="flex-1 sm:flex-none"
           >
             Weekly
           </Button>
@@ -142,6 +143,7 @@ export default function RestaurantAnalyticsPage() {
             variant={period === 'monthly' ? 'primary' : 'outline'}
             size="sm"
             onClick={() => setPeriod('monthly')}
+            className="flex-1 sm:flex-none"
           >
             Monthly
           </Button>

@@ -255,7 +255,7 @@ export default function RestaurantSettingsPage() {
                 required
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Input
                   label="City"
                   placeholder="City"
@@ -279,7 +279,7 @@ export default function RestaurantSettingsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
                   type="number"
                   step="0.000001"

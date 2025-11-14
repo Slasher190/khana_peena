@@ -79,8 +79,8 @@ export default function OrdersPage() {
                 onClick={() => router.push(`/orders/${order.id}`)}
                 className="cursor-pointer hover:shadow-lg transition-shadow"
               >
-                <CardContent className="p-6">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <h3 className="text-lg font-semibold text-gray-900">

@@ -139,15 +139,15 @@ export default function RestaurantDashboardPage() {
             </h1>
             <p className="text-gray-600 mt-1">{restaurant.description}</p>
           </div>
-          <div className="flex gap-3">
-            <Link href="/restaurant/menu">
-              <Button variant="outline">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link href="/restaurant/menu" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto">
                 <Plus className="h-4 w-4 mr-2" />
                 Manage Menu
               </Button>
             </Link>
-            <Link href="/restaurant/settings">
-              <Button variant="outline">
+            <Link href="/restaurant/settings" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto">
                 <Settings className="h-4 w-4 mr-2" />
                 Settings
               </Button>

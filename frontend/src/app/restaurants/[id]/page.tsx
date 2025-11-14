@@ -93,13 +93,13 @@ export default function RestaurantDetailPage() {
           )}
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           <div>
             <h1 className="text-4xl font-bold text-gray-900 mb-2">
               {restaurant.name}
             </h1>
             <p className="text-gray-600 mb-4">{restaurant.description}</p>
-            <div className="flex items-center gap-6 text-sm text-gray-600">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
               <div className="flex items-center gap-1">
                 <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                 <span className="font-semibold text-gray-900">

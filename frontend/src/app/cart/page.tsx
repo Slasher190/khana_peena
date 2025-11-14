@@ -42,59 +42,59 @@ export default function CartPage() {
           {items.map((item) => (
             <Card key={item.menuItem.id}>
               <CardContent className="p-4">
-                <div className="flex gap-4">
-                  {item.menuItem.imageUrl && (
-                    <div className="relative h-24 w-24 flex-shrink-0 rounded-lg overflow-hidden">
-                      <Image
-                        src={item.menuItem.imageUrl}
-                        alt={item.menuItem.name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 text-lg">
-                      {item.menuItem.name}
-                    </h3>
-                    {item.menuItem.description && (
-                      <p className="text-sm text-gray-600 mt-1">
-                        {item.menuItem.description}
-                      </p>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    {item.menuItem.imageUrl && (
+                      <div className="relative h-24 w-24 flex-shrink-0 rounded-lg overflow-hidden">
+                        <Image
+                          src={item.menuItem.imageUrl}
+                          alt={item.menuItem.name}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
                     )}
-                    <p className="text-lg font-bold text-gray-900 mt-2">
-                      ₹{Number(item.menuItem.price).toFixed(2)}
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-end justify-between">
-                    <button
-                      onClick={() => removeItem(item.menuItem.id)}
-                      className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </button>
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => updateQuantity(item.menuItem.id, item.quantity - 1)}
-                        className="p-1 rounded-full hover:bg-gray-100 transition-colors"
-                      >
-                        <Minus className="h-5 w-5 text-gray-600" />
-                      </button>
-                      <span className="font-semibold text-gray-900 w-8 text-center">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.menuItem.id, item.quantity + 1)}
-                        className="p-1 rounded-full hover:bg-gray-100 transition-colors"
-                      >
-                        <Plus className="h-5 w-5 text-gray-600" />
-                      </button>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-gray-900 text-lg">
+                        {item.menuItem.name}
+                      </h3>
+                      {item.menuItem.description && (
+                        <p className="text-sm text-gray-600 mt-1">
+                          {item.menuItem.description}
+                        </p>
+                      )}
+                      <p className="text-lg font-bold text-gray-900 mt-2">
+                        ₹{Number(item.menuItem.price).toFixed(2)}
+                      </p>
                     </div>
-                    <p className="text-lg font-bold text-gray-900 mt-2">
-                      ₹{(Number(item.menuItem.price) * item.quantity).toFixed(2)}
-                    </p>
+                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-between gap-4">
+                      <button
+                        onClick={() => removeItem(item.menuItem.id)}
+                        className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => updateQuantity(item.menuItem.id, item.quantity - 1)}
+                          className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+                        >
+                          <Minus className="h-5 w-5 text-gray-600" />
+                        </button>
+                        <span className="font-semibold text-gray-900 w-8 text-center">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.menuItem.id, item.quantity + 1)}
+                          className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+                        >
+                          <Plus className="h-5 w-5 text-gray-600" />
+                        </button>
+                      </div>
+                      <p className="text-lg font-bold text-gray-900">
+                        ₹{(Number(item.menuItem.price) * item.quantity).toFixed(2)}
+                      </p>
+                    </div>
                   </div>
-                </div>
               </CardContent>
             </Card>
           ))}

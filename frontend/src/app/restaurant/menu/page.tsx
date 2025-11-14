@@ -164,23 +164,24 @@ export default function MenuManagementPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Menu Management</h1>
-          <p className="text-gray-600 mt-1">{restaurant.name}</p>
+        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Menu Management</h1>
+            <p className="text-gray-600 mt-1">{restaurant.name}</p>
+          </div>
+          <Button
+            variant="primary"
+            onClick={() => {
+              setEditingItem(null);
+              reset();
+              setShowForm(!showForm);
+            }}
+            className="w-full sm:w-auto"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            {showForm ? 'Cancel' : 'Add Menu Item'}
+          </Button>
         </div>
-        <Button
-          variant="primary"
-          onClick={() => {
-            setEditingItem(null);
-            reset();
-            setShowForm(!showForm);
-          }}
-        >
-          <Plus className="h-4 w-4 mr-2" />
-          {showForm ? 'Cancel' : 'Add Menu Item'}
-        </Button>
-      </div>
 
       {showForm && (
         <Card className="mb-8">
@@ -284,7 +285,7 @@ export default function MenuManagementPage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-4">
                 {category}
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {items.map((item) => (
                   <Card key={item.id}>
                     <div className="relative h-48 w-full overflow-hidden">
@@ -318,12 +319,12 @@ export default function MenuManagementPage() {
                       <p className="text-lg font-bold text-gray-900 mb-4">
                         ₹{Number(item.price).toFixed(2)}
                       </p>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => handleEdit(item)}
-                          className="flex-1"
+                          className="flex-1 sm:flex-none"
                         >
                           <Edit className="h-4 w-4 mr-1" />
                           Edit
@@ -332,7 +333,7 @@ export default function MenuManagementPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => handleToggleAvailability(item)}
-                          className="flex-1"
+                          className="flex-1 sm:flex-none"
                         >
                           {item.isAvailable ? (
                             <>
@@ -350,6 +351,7 @@ export default function MenuManagementPage() {
                           variant="danger"
                           size="sm"
                           onClick={() => handleDelete(item.id)}
+                          className="w-full sm:w-auto"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

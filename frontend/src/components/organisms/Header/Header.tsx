@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/auth-store';
 import { Button } from '@/components/atoms/Button';
 import { ShoppingCart, User, LogOut } from 'lucide-react';
 import { useCartStore } from '@/store/cart-store';
+import { MobileMenu } from '@/components/molecules/MobileMenu';
 
 export const Header: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuthStore();
@@ -36,7 +37,7 @@ export const Header: React.FC = () => {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link
               href="/restaurants"
               className="text-gray-700 hover:text-orange-500 transition-colors"
@@ -83,34 +84,40 @@ export const Header: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-4">
-            {isAuthenticated ? (
-              <div className="flex items-center gap-4">
-                <Link
-                  href="/profile"
-                  className="flex items-center gap-2 text-gray-700 hover:text-orange-500 transition-colors"
-                >
-                  <User className="h-5 w-5" />
-                  <span className="hidden sm:inline">{user?.name}</span>
-                </Link>
-                <Button variant="ghost" size="sm" onClick={handleLogout}>
-                  <LogOut className="h-4 w-4 mr-1" />
-                  Logout
-                </Button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link href="/auth/login">
-                  <Button variant="ghost" size="sm">
-                    Login
+            {/* Desktop Auth Section */}
+            <div className="hidden lg:flex items-center gap-4">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    href="/profile"
+                    className="flex items-center gap-2 text-gray-700 hover:text-orange-500 transition-colors"
+                  >
+                    <User className="h-5 w-5" />
+                    <span>{user?.name}</span>
+                  </Link>
+                  <Button variant="ghost" size="sm" onClick={handleLogout}>
+                    <LogOut className="h-4 w-4 mr-1" />
+                    Logout
                   </Button>
-                </Link>
-                <Link href="/auth/register">
-                  <Button variant="primary" size="sm">
-                    Sign Up
-                  </Button>
-                </Link>
-              </div>
-            )}
+                </>
+              ) : (
+                <>
+                  <Link href="/auth/login">
+                    <Button variant="ghost" size="sm">
+                      Login
+                    </Button>
+                  </Link>
+                  <Link href="/auth/register">
+                    <Button variant="primary" size="sm">
+                      Sign Up
+                    </Button>
+                  </Link>
+                </>
+              )}
+            </div>
+
+            {/* Mobile Menu */}
+            <MobileMenu />
           </div>
         </div>
       </div>

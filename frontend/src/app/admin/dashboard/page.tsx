@@ -118,7 +118,7 @@ export default function AdminDashboardPage() {
           {pendingRestaurants.map((restaurant) => (
             <Card key={restaurant.id}>
               <CardContent className="p-6">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
                       <h3 className="text-xl font-semibold text-gray-900">
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
                       </span>
                     </div>
                     <p className="text-gray-600 mb-2">{restaurant.description}</p>
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                    <div className="flex flex-wrap gap-3 sm:gap-4 text-sm text-gray-600">
                       <span>
                         <strong>Cuisine:</strong> {restaurant.cuisineType}
                       </span>
@@ -154,6 +154,7 @@ export default function AdminDashboardPage() {
                     <Button
                       variant="primary"
                       onClick={() => handleApprove(restaurant)}
+                      className="w-full sm:w-auto"
                     >
                       <CheckCircle className="h-4 w-4 mr-2" />
                       Review
@@ -181,8 +182,8 @@ export default function AdminDashboardPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Decision
                   </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
                         value={RestaurantStatus.APPROVED}
@@ -194,7 +195,7 @@ export default function AdminDashboardPage() {
                         Approve
                       </span>
                     </label>
-                    <label className="flex items-center gap-2">
+                    <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="radio"
                         value={RestaurantStatus.REJECTED}

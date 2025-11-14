@@ -42,21 +42,21 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({
         <p className="text-gray-600 text-sm mb-3 line-clamp-2">
           {restaurant.description}
         </p>
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-          <div className="flex items-center gap-1">
-            <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-            <span className="font-semibold text-gray-900">
-              {Number(restaurant.rating).toFixed(1)}
-            </span>
-            <span className="text-gray-500">
-              ({restaurant.totalRatings})
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            <MapPin className="h-4 w-4" />
-            <span>{restaurant.city}</span>
-          </div>
-        </div>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm text-gray-500 mb-3">
+              <div className="flex items-center gap-1">
+                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                <span className="font-semibold text-gray-900">
+                  {Number(restaurant.rating).toFixed(1)}
+                </span>
+                <span className="text-gray-500">
+                  ({restaurant.totalRatings})
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <MapPin className="h-4 w-4" />
+                <span>{restaurant.city}</span>
+              </div>
+            </div>
         <div className="flex items-center gap-2 flex-wrap">
           <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">
             {restaurant.cuisineType}
