@@ -36,13 +36,12 @@ export default function CheckoutPage() {
   });
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/auth/login?redirect=/checkout');
-    }
+    // Authentication is handled by layout
     if (items.length === 0) {
       router.push('/cart');
     }
-  }, [isAuthenticated, items.length, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length, router]);
 
   const subtotal = getTotal();
   const deliveryFee = 50;
