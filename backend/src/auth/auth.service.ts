@@ -134,7 +134,7 @@ export class AuthService {
         id: user.id,
         email: user.email,
         name: user.name,
-        role: user.role as UserRole,
+        role: user.role,
         avatar: user.avatar,
       },
     };

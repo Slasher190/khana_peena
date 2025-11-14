@@ -91,7 +91,26 @@ export class CustomersService {
     return { message: 'Password changed successfully' };
   }
 
-  async createComplaint(userId: string, createDto: CreateComplaintDto) {
+  async createComplaint(
+    userId: string,
+    createDto: CreateComplaintDto,
+  ): Promise<{
+    id: string;
+    userId: string;
+    orderId: string | null;
+    restaurantId: string | null;
+    subject: string;
+    description: string;
+    status: string;
+    adminResponse: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+    };
+  }> {
     // Validate order if provided
     if (createDto.orderId) {
       const order = await this.prisma.order.findUnique({
@@ -138,7 +157,20 @@ export class CustomersService {
     });
   }
 
-  async getMyComplaints(userId: string) {
+  async getMyComplaints(userId: string): Promise<
+    Array<{
+      id: string;
+      userId: string;
+      orderId: string | null;
+      restaurantId: string | null;
+      subject: string;
+      description: string;
+      status: string;
+      adminResponse: string | null;
+      createdAt: Date;
+      updatedAt: Date;
+    }>
+  > {
     return this.prisma.complaint.findMany({
       where: { userId },
       orderBy: {
