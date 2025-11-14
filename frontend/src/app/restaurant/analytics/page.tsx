@@ -46,6 +46,7 @@ export default function RestaurantAnalyticsPage() {
       return;
     }
     loadRestaurant();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, user, router]);
 
   const loadAnalytics = useCallback(async () => {

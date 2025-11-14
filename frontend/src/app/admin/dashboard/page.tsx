@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
 import { CheckCircle, XCircle, Clock } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 
 interface ApprovalFormData {
   status: RestaurantStatus;
