@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth-store';
 import { orderService } from '@/services';
 import { Order, OrderStatus } from '@/types';
+import { useSocket } from '@/hooks/useSocket';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
 import { MapPin, Clock, CheckCircle, XCircle, Package } from 'lucide-react';
@@ -26,6 +27,16 @@ export default function OrderDetailPage() {
   const { isAuthenticated } = useAuthStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+
+  // Real-time order status updates
+  useSocket({
+    onOrderStatusUpdate: (data) => {
+      if (data.orderId === orderId) {
+        loadOrder(); // Reload order when status updates
+      }
+    },
+    enabled: isAuthenticated && !!orderId,
+  });
 
   useEffect(() => {
     if (!isAuthenticated) {

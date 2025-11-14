@@ -7,6 +7,7 @@ import { Restaurant, Order, OrderStatus } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
 import { ApiService } from '@/services';
+import { useSocket } from '@/hooks/useSocket';
 import {
   Package,
   DollarSign,
@@ -28,6 +29,17 @@ export default function RestaurantDashboardPage() {
     pendingOrders: 0,
     todayRevenue: 0,
     totalRevenue: 0,
+  });
+
+  // Real-time updates for dashboard
+  useSocket({
+    onOrderCreated: () => {
+      loadDashboardData(); // Reload when new order is created
+    },
+    onOrderStatusUpdate: () => {
+      loadDashboardData(); // Reload when order status changes
+    },
+    enabled: isAuthenticated && user?.role === 'RESTAURANT',
   });
 
   useEffect(() => {

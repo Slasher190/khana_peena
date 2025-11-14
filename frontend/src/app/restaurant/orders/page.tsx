@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/auth-store';
 import { restaurantDashboardService } from '@/services';
 import { ApiService } from '@/services';
 import { Restaurant, Order, OrderStatus } from '@/types';
+import { useSocket } from '@/hooks/useSocket';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
@@ -43,6 +44,17 @@ export default function RestaurantOrdersPage() {
   const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'ALL'>('ALL');
+
+  // Real-time order updates
+  useSocket({
+    onOrderCreated: () => {
+      loadOrders(); // Reload when new order is created
+    },
+    onOrderStatusUpdate: () => {
+      loadOrders(); // Reload when order status changes
+    },
+    enabled: isAuthenticated && user?.role === 'RESTAURANT',
+  });
 
   useEffect(() => {
     if (!isAuthenticated || user?.role !== 'RESTAURANT') {
