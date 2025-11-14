@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       fetchUser().finally(() => setHasFetched(true));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, isPublicRoute]);
 
   // Only show loading spinner for non-public routes while fetching
   // Public routes (login/register) should render immediately
