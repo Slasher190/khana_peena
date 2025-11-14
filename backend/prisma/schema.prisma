@@ -1,0 +1,195 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  RESTAURANT
+  ADMIN
+}
+
+enum CuisineType {
+  INDIAN
+  CHINESE
+  ITALIAN
+  MEXICAN
+  JAPANESE
+  THAI
+  AMERICAN
+  CONTINENTAL
+  FAST_FOOD
+  DESSERTS
+}
+
+enum RestaurantStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  PLACED
+  ACCEPTED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum ComplaintStatus {
+  PENDING
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id          String    @id @default(uuid())
+  email       String    @unique
+  password    String?
+  name        String
+  role        UserRole  @default(CUSTOMER)
+  googleId    String?   @unique
+  avatar      String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  restaurant  Restaurant?
+  orders      Order[]
+  ratings     Rating[]
+  complaints  Complaint[]
+
+  @@map("users")
+}
+
+model Restaurant {
+  id            String            @id @default(uuid())
+  name          String
+  description   String            @db.Text
+  address       String
+  city          String
+  state         String
+  zipCode       String
+  latitude      Decimal?          @db.Decimal(10, 8)
+  longitude     Decimal?          @db.Decimal(11, 8)
+  contactNumber String
+  cuisineType   CuisineType
+  status        RestaurantStatus  @default(PENDING)
+  isOnline      Boolean           @default(false)
+  rating        Decimal           @default(0) @db.Decimal(3, 2)
+  totalRatings  Int               @default(0)
+  imageUrl      String?
+  ownerId       String            @unique
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  owner         User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  menuItems     MenuItem[]
+  orders        Order[]
+  ratings       Rating[]
+
+  @@map("restaurants")
+}
+
+model MenuItem {
+  id          String    @id @default(uuid())
+  name        String
+  description String?   @db.Text
+  price       Decimal   @db.Decimal(10, 2)
+  category    String
+  imageUrl    String?
+  isAvailable Boolean   @default(true)
+  restaurantId String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orderItems  OrderItem[]
+
+  @@map("menu_items")
+}
+
+model Order {
+  id                  String        @id @default(uuid())
+  customerId          String
+  restaurantId        String
+  status              OrderStatus   @default(PLACED)
+  paymentStatus       PaymentStatus @default(PENDING)
+  totalAmount         Decimal       @db.Decimal(10, 2)
+  deliveryAddress     String?       @db.Text
+  paymentTransactionId String?
+  paymentMethod       String?
+  notes               String?       @db.Text
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  customer            User          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  restaurant          Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  items               OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  menuItemId String
+  quantity  Int
+  price     Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem  MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@map("order_items")
+}
+
+model Rating {
+  id          String   @id @default(uuid())
+  userId      String
+  restaurantId String
+  rating      Int
+  comment     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@map("ratings")
+}
+
+model Complaint {
+  id            String          @id @default(uuid())
+  userId        String
+  orderId       String?
+  restaurantId  String?
+  subject       String          @db.Text
+  description   String          @db.Text
+  status        ComplaintStatus @default(PENDING)
+  adminResponse String?         @db.Text
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("complaints")
+}
+
