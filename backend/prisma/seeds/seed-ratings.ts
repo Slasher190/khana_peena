@@ -13,7 +13,7 @@ export async function seedRatings(
   // Check if ratings already exist
   const existingRatings = await prisma.rating.findMany({
     where: {
-      customerId: {
+      userId: {
         in: customers.map((c) => c.id),
       },
     },
