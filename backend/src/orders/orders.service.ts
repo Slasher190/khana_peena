@@ -10,9 +10,11 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { ProcessPaymentDto } from './dto/process-payment.dto';
 import { OrderStatus, PaymentStatus } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { OrderCreatedEvent } from '../common/events/order-created.event';
-import { PaymentCompletedEvent } from '../common/events/payment-completed.event';
-import { OrderStatusUpdatedEvent } from '../common/events/order-status-updated.event';
+import {
+  OrderCreatedEvent,
+  OrderStatusUpdatedEvent,
+  PaymentCompletedEvent,
+} from './events';
 import { AuditService } from '../common/audit/audit.service';
 
 @Injectable()

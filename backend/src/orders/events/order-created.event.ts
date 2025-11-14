@@ -1,5 +1,5 @@
 import { Order } from '@prisma/client';
-import { BaseDomainEvent } from './base-event';
+import { BaseDomainEvent } from '@/common/events/base-event';
 
 /**
  * Domain event emitted when an order is created

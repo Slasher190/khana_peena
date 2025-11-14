@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { OrdersGateway } from '../websocket/websocket.gateway';
-import { OrderCreatedEvent } from '../common/events/order-created.event';
-import { OrderStatusUpdatedEvent } from '../common/events/order-status-updated.event';
-import { PaymentCompletedEvent } from '../common/events/payment-completed.event';
+import {
+  OrderCreatedEvent,
+  OrderStatusUpdatedEvent,
+  PaymentCompletedEvent,
+} from './events';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()

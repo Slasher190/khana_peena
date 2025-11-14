@@ -15,7 +15,7 @@ import { RestaurantStatus, OrderStatus, CuisineType, Prisma } from '@prisma/clie
 import { AuthenticatedUser } from '../common/types/user.types';
 import { UserRole } from '../common/decorators/roles.decorator';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { OrderStatusUpdatedEvent } from '../common/events/order-status-updated.event';
+import { OrderStatusUpdatedEvent } from '../orders/events/order-status-updated.event';
 import { AuditService } from '../common/audit/audit.service';
 
 @Injectable()
