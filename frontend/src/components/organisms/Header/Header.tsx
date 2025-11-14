@@ -1,0 +1,119 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { useAuthStore } from '@/store/auth-store';
+import { Button } from '@/components/atoms/Button';
+import { ShoppingCart, User, LogOut } from 'lucide-react';
+import { useCartStore } from '@/store/cart-store';
+
+export const Header: React.FC = () => {
+  const { user, isAuthenticated, logout } = useAuthStore();
+  const { getItemCount } = useCartStore();
+  const cartItemCount = getItemCount();
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      logout();
+      window.location.href = '/';
+    } catch (error) {
+      console.error('Logout error:', error);
+      logout();
+      window.location.href = '/';
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-md">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="text-2xl">🍽️</span>
+            <span className="text-2xl font-bold text-orange-500">
+              Khana Peena
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6">
+            <Link
+              href="/restaurants"
+              className="text-gray-700 hover:text-orange-500 transition-colors"
+            >
+              Restaurants
+            </Link>
+            {isAuthenticated && user?.role === 'CUSTOMER' && (
+              <>
+                <Link
+                  href="/orders"
+                  className="text-gray-700 hover:text-orange-500 transition-colors"
+                >
+                  My Orders
+                </Link>
+                <Link
+                  href="/cart"
+                  className="relative text-gray-700 hover:text-orange-500 transition-colors"
+                >
+                  <ShoppingCart className="h-5 w-5" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </Link>
+              </>
+            )}
+            {isAuthenticated && user?.role === 'RESTAURANT' && (
+              <Link
+                href="/restaurant/dashboard"
+                className="text-gray-700 hover:text-orange-500 transition-colors"
+              >
+                Dashboard
+              </Link>
+            )}
+            {isAuthenticated && user?.role === 'ADMIN' && (
+              <Link
+                href="/admin/dashboard"
+                className="text-gray-700 hover:text-orange-500 transition-colors"
+              >
+                Admin
+              </Link>
+            )}
+          </nav>
+
+          <div className="flex items-center gap-4">
+            {isAuthenticated ? (
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/profile"
+                  className="flex items-center gap-2 text-gray-700 hover:text-orange-500 transition-colors"
+                >
+                  <User className="h-5 w-5" />
+                  <span className="hidden sm:inline">{user?.name}</span>
+                </Link>
+                <Button variant="ghost" size="sm" onClick={handleLogout}>
+                  <LogOut className="h-4 w-4 mr-1" />
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link href="/auth/login">
+                  <Button variant="ghost" size="sm">
+                    Login
+                  </Button>
+                </Link>
+                <Link href="/auth/register">
+                  <Button variant="primary" size="sm">
+                    Sign Up
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
