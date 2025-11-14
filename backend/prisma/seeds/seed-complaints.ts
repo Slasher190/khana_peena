@@ -13,7 +13,7 @@ export async function seedComplaints(
   // Check if complaints already exist
   const existingComplaints = await prisma.complaint.findMany({
     where: {
-      customerId: {
+      userId: {
         in: customers.map((c) => c.id),
       },
     },
