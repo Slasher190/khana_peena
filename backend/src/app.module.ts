@@ -7,6 +7,7 @@ import { CustomersModule } from './customers/customers.module';
 import { RestaurantsModule } from './restaurants/restaurants.module';
 import { OrdersModule } from './orders/orders.module';
 import { AdminModule } from './admin/admin.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 import { WebSocketModule } from './websocket/websocket.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -24,6 +25,7 @@ import { AppService } from './app.service';
     RestaurantsModule,
     OrdersModule,
     AdminModule,
+    AnalyticsModule,
     WebSocketModule,
   ],
   controllers: [AppController],
