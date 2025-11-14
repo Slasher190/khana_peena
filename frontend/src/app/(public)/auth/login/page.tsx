@@ -38,12 +38,16 @@ export default function LoginPage() {
 
   useEffect(() => {
     // Only check once after loading is complete
-    if (!isLoading && !hasChecked) {
-      setHasChecked(true);
-      // Only redirect if user is authenticated and redirect is not to login page
-      if (isAuthenticated && redirect !== '/auth/login' && !redirect.startsWith('/auth/')) {
-        router.push(redirect);
-      }
+    // Don't redirect if we're still loading or have already checked
+    if (isLoading || hasChecked) return;
+    
+    // Mark as checked immediately to prevent multiple checks
+    setHasChecked(true);
+    
+    // Only redirect if user is authenticated and redirect is not to login/auth pages
+    if (isAuthenticated && redirect !== '/auth/login' && !redirect.startsWith('/auth/')) {
+      // Use router.replace to avoid adding to history
+      router.replace(redirect);
     }
   }, [isAuthenticated, isLoading, redirect, router, hasChecked]);
 

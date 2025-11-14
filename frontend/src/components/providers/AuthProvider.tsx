@@ -18,12 +18,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isPublicRoute = publicRoutes.some((route) => pathname?.startsWith(route));
 
   useEffect(() => {
-    // Fetch user from backend on mount (only once)
+    // On public routes, skip API call to prevent 401 redirects
+    if (isPublicRoute) {
+      setHasFetched(true);
+      // Set loading to false immediately for public routes
+      useAuthStore.setState({ isLoading: false, isAuthenticated: false });
+      return;
+    }
+
+    // Fetch user from backend on mount (only once) for non-public routes
     if (!hasFetched) {
       fetchUser().finally(() => setHasFetched(true));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pathname]);
 
   // Only show loading spinner for non-public routes while fetching
   // Public routes (login/register) should render immediately
@@ -37,4 +45,3 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return <>{children}</>;
 }
-

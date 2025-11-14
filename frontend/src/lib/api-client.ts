@@ -22,9 +22,15 @@ class ApiClient {
       (response) => response,
       (error: AxiosError) => {
         if (error.response?.status === 401) {
-          // Handle unauthorized - redirect to login
+          // Handle unauthorized - redirect to login only if not already on auth pages
           if (typeof window !== 'undefined') {
-            window.location.href = '/auth/login';
+            const currentPath = window.location.pathname;
+            // Don't redirect if already on login/register/callback pages
+            if (!currentPath.startsWith('/auth/')) {
+              // Use router.push instead of window.location to avoid full page reload
+              // But since we're in an interceptor, we'll use window.location with a check
+              window.location.href = '/auth/login';
+            }
           }
         }
         return Promise.reject(error);
