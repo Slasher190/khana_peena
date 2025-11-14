@@ -3,6 +3,7 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateRestaurantDto } from './dto/create-restaurant.dto';
@@ -13,10 +14,19 @@ import { RestaurantFilterDto } from './dto/restaurant-filter.dto';
 import { RestaurantStatus, OrderStatus, CuisineType, Prisma } from '@prisma/client';
 import { AuthenticatedUser } from '../common/types/user.types';
 import { UserRole } from '../common/decorators/roles.decorator';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { OrderStatusUpdatedEvent } from '../common/events/order-status-updated.event';
+import { AuditService } from '../common/audit/audit.service';
 
 @Injectable()
 export class RestaurantsService {
-  constructor(private prisma: PrismaService) {}
+  private readonly logger = new Logger(RestaurantsService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly eventEmitter: EventEmitter2,
+    private readonly auditService: AuditService,
+  ) {}
 
   async createRestaurant(
     ownerId: string,
@@ -356,7 +366,9 @@ export class RestaurantsService {
       throw new ForbiddenException('Not authorized to update this order');
     }
 
-    return this.prisma.order.update({
+    const previousStatus = order.status;
+
+    const updatedOrder = await this.prisma.order.update({
       where: { id: orderId },
       data: { status },
       include: {
@@ -380,6 +392,35 @@ export class RestaurantsService {
         },
       },
     });
+
+    // Emit domain event
+    this.eventEmitter.emit(
+      'OrderStatusUpdated',
+      new OrderStatusUpdatedEvent(
+        orderId,
+        status,
+        order.restaurantId,
+        order.customerId,
+        { previousStatus },
+      ),
+    );
+
+    // Log to audit trail
+    await this.auditService.logUpdate(
+      'ORDER',
+      orderId,
+      { status: previousStatus },
+      { status },
+      ownerId,
+      undefined,
+      { customerId: order.customerId },
+    );
+
+    this.logger.log(
+      `Order status updated: ${orderId} from ${previousStatus} to ${status} by restaurant: ${restaurant.id}`,
+    );
+
+    return updatedOrder;
   }
 }
 

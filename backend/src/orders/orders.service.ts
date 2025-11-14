@@ -374,15 +374,31 @@ export class OrdersService {
       },
     });
 
-    // Emit order status updated event
+    // Emit domain event
     this.eventEmitter.emit(
-      'order.status.updated',
+      'OrderStatusUpdated',
       new OrderStatusUpdatedEvent(
         orderId,
         OrderStatus.CANCELLED,
         order.restaurantId,
         customerId,
+        { previousStatus: order.status },
       ),
+    );
+
+    // Log to audit trail
+    await this.auditService.logUpdate(
+      'ORDER',
+      orderId,
+      { status: order.status },
+      { status: OrderStatus.CANCELLED },
+      customerId,
+      undefined,
+      { restaurantId: order.restaurantId },
+    );
+
+    this.logger.log(
+      `Order cancelled: ${orderId} by customer: ${customerId}`,
     );
 
     return updatedOrder;
