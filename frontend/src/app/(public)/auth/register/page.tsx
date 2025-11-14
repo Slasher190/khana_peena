@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -32,6 +32,7 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 export default function RegisterPage() {
   const router = useRouter();
   const { fetchUser, isAuthenticated, isLoading } = useAuthStore();
+  const [hasChecked, setHasChecked] = useState(false);
 
   const {
     register,
@@ -48,10 +49,15 @@ export default function RegisterPage() {
   const selectedRole = watch('role');
 
   useEffect(() => {
-    if (isAuthenticated && !isLoading) {
-      router.push('/');
+    // Only check once after loading is complete
+    if (!isLoading && !hasChecked) {
+      setHasChecked(true);
+      // Only redirect if user is authenticated
+      if (isAuthenticated) {
+        router.push('/');
+      }
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isLoading, router, hasChecked]);
 
   const onSubmit = async (data: RegisterFormData) => {
     try {

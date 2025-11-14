@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -26,6 +26,7 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const { fetchUser, isAuthenticated, isLoading } = useAuthStore();
   const redirect = searchParams.get('redirect') || '/';
+  const [hasChecked, setHasChecked] = useState(false);
 
   const {
     register,
@@ -36,10 +37,15 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (isAuthenticated && !isLoading && redirect !== '/auth/login') {
-      router.push(redirect);
+    // Only check once after loading is complete
+    if (!isLoading && !hasChecked) {
+      setHasChecked(true);
+      // Only redirect if user is authenticated and redirect is not to login page
+      if (isAuthenticated && redirect !== '/auth/login' && !redirect.startsWith('/auth/')) {
+        router.push(redirect);
+      }
     }
-  }, [isAuthenticated, isLoading, redirect, router]);
+  }, [isAuthenticated, isLoading, redirect, router, hasChecked]);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
