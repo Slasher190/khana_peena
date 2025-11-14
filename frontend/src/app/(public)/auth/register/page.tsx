@@ -29,7 +29,7 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { fetchUser, isAuthenticated } = useAuthStore();
+  const { fetchUser, isAuthenticated, isLoading } = useAuthStore();
 
   const {
     register,
@@ -43,10 +43,11 @@ export default function RegisterPage() {
   });
 
   useEffect(() => {
-    if (isAuthenticated) {
+    // Only redirect if user is authenticated and not loading
+    if (isAuthenticated && !isLoading) {
       router.push('/');
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, isLoading, router]);
 
   const onSubmit = async (data: RegisterFormData) => {
     try {

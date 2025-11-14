@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useAuthStore } from '@/store/auth-store';
 
 /**
@@ -9,16 +10,24 @@ import { useAuthStore } from '@/store/auth-store';
  */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { fetchUser, isLoading } = useAuthStore();
+  const pathname = usePathname();
+  const [hasFetched, setHasFetched] = useState(false);
+
+  // Public routes that don't need auth check blocking
+  const publicRoutes = ['/auth/login', '/auth/register', '/auth/callback'];
+  const isPublicRoute = publicRoutes.some((route) => pathname?.startsWith(route));
 
   useEffect(() => {
-    // Fetch user from backend on mount
-    // Backend uses http-only cookies for authentication
-    fetchUser();
+    // Fetch user from backend on mount (only once)
+    if (!hasFetched) {
+      fetchUser().finally(() => setHasFetched(true));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Show loading state while fetching user
-  if (isLoading) {
+  // Only show loading spinner for non-public routes while fetching
+  // Public routes (login/register) should render immediately
+  if (isLoading && !isPublicRoute && !hasFetched) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>

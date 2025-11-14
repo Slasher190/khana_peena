@@ -22,7 +22,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { fetchUser, isAuthenticated } = useAuthStore();
+  const { fetchUser, isAuthenticated, isLoading } = useAuthStore();
   const redirect = searchParams.get('redirect') || '/';
 
   const {
@@ -34,10 +34,12 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (isAuthenticated) {
+    // Only redirect if user is authenticated and not loading
+    // Also prevent redirect loop if redirect is to login page
+    if (isAuthenticated && !isLoading && redirect !== '/auth/login') {
       router.push(redirect);
     }
-  }, [isAuthenticated, redirect, router]);
+  }, [isAuthenticated, isLoading, redirect, router]);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
