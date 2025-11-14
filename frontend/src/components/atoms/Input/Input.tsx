@@ -10,9 +10,9 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, helperText, className, ...props }, ref) => {
     return (
-      <div className="w-full">
+      <div className="w-full space-y-2">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-semibold text-gray-700">
             {label}
             {props.required && <span className="text-red-500 ml-1">*</span>}
           </label>
@@ -20,19 +20,22 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           className={cn(
-            'w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors placeholder:text-gray-400 placeholder:opacity-100 text-gray-900 bg-white',
+            'w-full px-4 py-2.5 rounded-xl border-2 transition-all duration-200',
+            'focus:outline-none focus:ring-2 focus:ring-orange-100',
+            'placeholder:text-gray-400 placeholder:opacity-100',
+            'text-gray-900 bg-white',
             error
-              ? 'border-red-500 focus:ring-red-500'
-              : 'border-gray-300',
+              ? 'border-red-200 focus:border-red-500 focus:ring-red-100'
+              : 'border-gray-200 focus:border-orange-500',
             className,
           )}
           {...props}
         />
         {error && (
-          <p className="mt-1 text-sm text-red-600">{error}</p>
+          <p className="text-sm text-red-600 font-medium">{error}</p>
         )}
         {helperText && !error && (
-          <p className="mt-1 text-sm text-gray-500">{helperText}</p>
+          <p className="text-sm text-gray-500">{helperText}</p>
         )}
       </div>
     );
@@ -40,4 +43,3 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 );
 
 Input.displayName = 'Input';
-
