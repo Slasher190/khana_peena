@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth-store';
-import { orderService } from '@/services/order.service';
+import { orderService } from '@/services';
 import { Order, OrderStatus } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';

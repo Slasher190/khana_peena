@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { restaurantService } from '@/services/restaurant.service';
+import { restaurantService } from '@/services';
 import { Restaurant, MenuItem } from '@/types';
 import { MenuItemCard } from '@/components/molecules/MenuItemCard';
 import { Button } from '@/components/atoms/Button';

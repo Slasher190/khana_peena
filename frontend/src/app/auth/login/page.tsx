@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { authService } from '@/services/auth.service';
+import { authService } from '@/services';
 import { useAuthStore } from '@/store/auth-store';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Input } from '@/components/atoms/Input';

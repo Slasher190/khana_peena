@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/store/cart-store';
 import { useAuthStore } from '@/store/auth-store';
-import { orderService } from '@/services/order.service';
+import { orderService } from '@/services';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Input } from '@/components/atoms/Input';
 import { Button } from '@/components/atoms/Button';

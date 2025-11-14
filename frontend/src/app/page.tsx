@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { restaurantService } from '@/services/restaurant.service';
+import { restaurantService } from '@/services';
 import { Restaurant } from '@/types';
 import { RestaurantCard } from '@/components/molecules/RestaurantCard';
 import { Input } from '@/components/atoms/Input';
