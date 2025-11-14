@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth-store';
 import { ApiService } from '@/services';
@@ -48,29 +48,7 @@ export default function RestaurantAnalyticsPage() {
     loadRestaurant();
   }, [isAuthenticated, user, router]);
 
-  useEffect(() => {
-    if (restaurant) {
-      loadAnalytics();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [restaurant, period, loadAnalytics]);
-
-  const loadRestaurant = async () => {
-    try {
-      setLoading(true);
-      const restaurants = await ApiService.getRestaurants<Restaurant[]>({});
-      const myRestaurant = restaurants.find((r) => r.ownerId === user?.id);
-      if (myRestaurant) {
-        setRestaurant(myRestaurant);
-      }
-    } catch (error) {
-      console.error('Error loading restaurant:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const loadAnalytics = async () => {
+  const loadAnalytics = useCallback(async () => {
     if (!restaurant) return;
 
     try {
@@ -88,6 +66,27 @@ export default function RestaurantAnalyticsPage() {
       setBusiestTimes(times);
     } catch (error) {
       console.error('Error loading analytics:', error);
+    }
+  }, [restaurant, period]);
+
+  useEffect(() => {
+    if (restaurant) {
+      loadAnalytics();
+    }
+  }, [restaurant, loadAnalytics]);
+
+  const loadRestaurant = async () => {
+    try {
+      setLoading(true);
+      const restaurants = await ApiService.getRestaurants<Restaurant[]>({});
+      const myRestaurant = restaurants.find((r) => r.ownerId === user?.id);
+      if (myRestaurant) {
+        setRestaurant(myRestaurant);
+      }
+    } catch (error) {
+      console.error('Error loading restaurant:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
