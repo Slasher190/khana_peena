@@ -39,9 +39,14 @@ export default function CheckoutPage() {
     // Authentication is handled by layout
     if (items.length === 0) {
       router.push('/cart');
+      return;
+    }
+    if (!restaurantId) {
+      router.push('/cart');
+      return;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items.length, router]);
+  }, [items.length, restaurantId, router]);
 
   const subtotal = getTotal();
   const deliveryFee = 50;
@@ -79,8 +84,17 @@ export default function CheckoutPage() {
     }
   };
 
-  if (items.length === 0) {
-    return null;
+  if (items.length === 0 || !restaurantId) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center py-20">
+          <p className="text-gray-500 text-lg mb-4">Your cart is empty</p>
+          <Button variant="primary" onClick={() => router.push('/cart')}>
+            Go to Cart
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   return (
