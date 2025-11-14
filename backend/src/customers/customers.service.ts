@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, BadRequestException } from '@nestjs/comm
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
+import { Complaint, Prisma } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -94,23 +95,15 @@ export class CustomersService {
   async createComplaint(
     userId: string,
     createDto: CreateComplaintDto,
-  ): Promise<{
-    id: string;
-    userId: string;
-    orderId: string | null;
-    restaurantId: string | null;
-    subject: string;
-    description: string;
-    status: string;
-    adminResponse: string | null;
-    createdAt: Date;
-    updatedAt: Date;
-    user: {
-      id: string;
-      name: string;
-      email: string;
-    };
-  }> {
+  ): Promise<
+    Complaint & {
+      user: {
+        id: string;
+        name: string;
+        email: string;
+      };
+    }
+  > {
     // Validate order if provided
     if (createDto.orderId) {
       const order = await this.prisma.order.findUnique({
@@ -157,20 +150,7 @@ export class CustomersService {
     });
   }
 
-  async getMyComplaints(userId: string): Promise<
-    Array<{
-      id: string;
-      userId: string;
-      orderId: string | null;
-      restaurantId: string | null;
-      subject: string;
-      description: string;
-      status: string;
-      adminResponse: string | null;
-      createdAt: Date;
-      updatedAt: Date;
-    }>
-  > {
+  async getMyComplaints(userId: string): Promise<Complaint[]> {
     return this.prisma.complaint.findMany({
       where: { userId },
       orderBy: {
