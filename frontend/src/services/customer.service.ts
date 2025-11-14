@@ -35,7 +35,7 @@ export const customerService = {
   },
 
   getComplaints: async () => {
-    return ApiService.getComplaints();
+    return ApiService.getCustomerComplaints();
   },
 
   createComplaint: async (data: CreateComplaintDto) => {

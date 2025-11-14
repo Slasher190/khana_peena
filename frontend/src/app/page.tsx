@@ -6,7 +6,7 @@ import { Restaurant } from '@/types';
 import { RestaurantCard } from '@/components/molecules/RestaurantCard';
 import { Input } from '@/components/atoms/Input';
 import { Button } from '@/components/atoms/Button';
-import { Search, Filter } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function HomePage() {
@@ -17,6 +17,7 @@ export default function HomePage() {
 
   useEffect(() => {
     loadRestaurants();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadRestaurants = async () => {

@@ -23,7 +23,7 @@ export default function OrderDetailPage() {
   const params = useParams();
   const router = useRouter();
   const orderId = params.id as string;
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -33,6 +33,7 @@ export default function OrderDetailPage() {
       return;
     }
     loadOrder();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, orderId, router]);
 
   const loadOrder = async () => {

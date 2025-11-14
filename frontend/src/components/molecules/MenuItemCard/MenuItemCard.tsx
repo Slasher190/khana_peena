@@ -15,7 +15,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   menuItem,
   restaurantId,
 }) => {
-  const { items, addItem, removeItem, updateQuantity } = useCartStore();
+  const { items, addItem, updateQuantity } = useCartStore();
   const cartItem = items.find((item) => item.menuItem.id === menuItem.id);
   const quantity = cartItem?.quantity || 0;
 

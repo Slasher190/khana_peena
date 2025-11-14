@@ -7,7 +7,7 @@ import { Restaurant, MenuItem } from '@/types';
 import { MenuItemCard } from '@/components/molecules/MenuItemCard';
 import { Button } from '@/components/atoms/Button';
 import { Card, CardContent } from '@/components/atoms/Card';
-import { Star, MapPin, Clock, ShoppingCart } from 'lucide-react';
+import { Star, MapPin, ShoppingCart } from 'lucide-react';
 import { useCartStore } from '@/store/cart-store';
 import Image from 'next/image';
 
@@ -19,11 +19,12 @@ export default function RestaurantDetailPage() {
     (Restaurant & { menuItems: MenuItem[] }) | null
   >(null);
   const [loading, setLoading] = useState(true);
-  const { items, getTotal, getItemCount, restaurantId: cartRestaurantId } =
+  const { getTotal, getItemCount, restaurantId: cartRestaurantId } =
     useCartStore();
 
   useEffect(() => {
     loadRestaurant();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [restaurantId]);
 
   const loadRestaurant = async () => {

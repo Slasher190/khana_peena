@@ -10,11 +10,19 @@ import { ApiResponse } from '@/types';
 export class ApiService {
   // ==================== Authentication ====================
   static async register<T>(data: unknown): Promise<T> {
-    return apiClient.post<ApiResponse<T>>(API_ENDPOINTS.AUTH.REGISTER, data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.AUTH.REGISTER,
+      data,
+    );
+    return response.data;
   }
 
   static async login<T>(data: unknown): Promise<T> {
-    return apiClient.post<ApiResponse<T>>(API_ENDPOINTS.AUTH.LOGIN, data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.AUTH.LOGIN,
+      data,
+    );
+    return response.data;
   }
 
   static async logout(): Promise<void> {
@@ -22,7 +30,10 @@ export class ApiService {
   }
 
   static async getProfile<T>(): Promise<T> {
-    return apiClient.get<ApiResponse<T>>(API_ENDPOINTS.AUTH.PROFILE);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.AUTH.PROFILE,
+    );
+    return response.data;
   }
 
   // ==================== Customers ====================
@@ -38,7 +49,7 @@ export class ApiService {
     return apiClient.put<T>(API_ENDPOINTS.CUSTOMERS.CHANGE_PASSWORD, data);
   }
 
-  static async getComplaints<T>(): Promise<T> {
+  static async getCustomerComplaints<T>(): Promise<T> {
     return apiClient.get<T>(API_ENDPOINTS.CUSTOMERS.COMPLAINTS);
   }
 
@@ -156,7 +167,7 @@ export class ApiService {
     );
   }
 
-  static async getComplaints<T>(): Promise<T> {
+  static async getAdminComplaints<T>(): Promise<T> {
     return apiClient.get<T>(API_ENDPOINTS.ADMIN.COMPLAINTS);
   }
 

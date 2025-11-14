@@ -10,8 +10,7 @@ import Image from 'next/image';
 
 export default function CartPage() {
   const router = useRouter();
-  const { items, restaurantId, updateQuantity, removeItem, getTotal, clearCart } =
-    useCartStore();
+  const { items, updateQuantity, removeItem, getTotal } = useCartStore();
 
   const total = getTotal();
 

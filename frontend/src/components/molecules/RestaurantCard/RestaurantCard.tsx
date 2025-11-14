@@ -2,7 +2,7 @@ import React from 'react';
 import { Restaurant } from '@/types';
 import { Card, CardContent, CardFooter } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Star, MapPin, Clock } from 'lucide-react';
+import { Star, MapPin } from 'lucide-react';
 import Image from 'next/image';
 
 interface RestaurantCardProps {
