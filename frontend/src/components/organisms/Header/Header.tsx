@@ -40,10 +40,10 @@ export const Header: React.FC = () => {
 
             <nav className="hidden lg:flex items-center gap-6">
               <Link
-                href="/"
+                href="/restaurants"
                 className="text-gray-700 hover:text-orange-500 transition-colors"
               >
-                Home
+                Restaurants
               </Link>
               {isAuthenticated && user?.role === 'CUSTOMER' && (
                 <>
