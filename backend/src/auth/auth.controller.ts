@@ -109,7 +109,8 @@ export class AuthController {
   @Get('me')
   @UseGuards(AuthGuard('jwt'))
   async getProfile(@Req() req: AuthenticatedRequest, @Res() res: Response) {
-    const user = req.user;
+    // JWT guard ensures user is AuthenticatedUser, not GoogleUser
+    const user = req.user as AuthenticatedUser;
     
     // Set user data in http-only cookie for additional security
     res.cookie('user_data', JSON.stringify({
