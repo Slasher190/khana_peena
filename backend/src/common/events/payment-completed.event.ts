@@ -1,8 +1,15 @@
-export class PaymentCompletedEvent {
+import { BaseDomainEvent } from './base-event';
+
+/**
+ * Domain event emitted when a payment is completed
+ */
+export class PaymentCompletedEvent extends BaseDomainEvent {
   constructor(
     public readonly orderId: string,
-    public readonly transactionId: string,
-    public readonly amount: number,
-  ) {}
+    public readonly paymentStatus: string,
+    metadata?: Record<string, unknown>,
+  ) {
+    super('PaymentCompleted', metadata);
+  }
 }
 

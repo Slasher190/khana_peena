@@ -201,14 +201,30 @@ export class OrdersService {
       },
     });
 
-    // Emit payment completed event
+    // Emit domain event
     this.eventEmitter.emit(
-      'payment.completed',
-      new PaymentCompletedEvent(
-        orderId,
+      'PaymentCompleted',
+      new PaymentCompletedEvent(order.id, order.paymentStatus, {
+        customerId: order.customerId,
+        restaurantId: order.restaurantId,
+        totalAmount: order.totalAmount,
         transactionId,
-        Number(order.totalAmount),
-      ),
+      }),
+    );
+
+    // Log to audit trail
+    await this.auditService.logUpdate(
+      'ORDER',
+      order.id,
+      { paymentStatus: 'PENDING' },
+      { paymentStatus: order.paymentStatus },
+      order.customerId,
+      undefined,
+      { restaurantId: order.restaurantId, transactionId },
+    );
+
+    this.logger.log(
+      `Payment completed for order: ${order.id}, status: ${order.paymentStatus}`,
     );
 
     return updatedOrder;
