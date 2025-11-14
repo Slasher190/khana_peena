@@ -124,7 +124,8 @@ export class AuthService {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const accessToken = this.jwtService.sign(payload as any, {
-      expiresIn: this.configService.get<string>('JWT_EXPIRES_IN', '7d'),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      expiresIn: this.configService.get<string>('JWT_EXPIRES_IN', '7d') as any,
     });
 
     return {
