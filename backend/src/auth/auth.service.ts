@@ -9,7 +9,7 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { UserRole } from '../common/decorators/roles.decorator';
+import { UserRole } from '@prisma/client';
 import { UserResponse } from '../common/types/user.types';
 import { GoogleUser } from '../common/types/google.types';
 import { User } from '@prisma/client';
@@ -45,7 +45,7 @@ export class AuthService {
         email,
         password: hashedPassword,
         name,
-        role: role || UserRole.CUSTOMER,
+        role: (role as UserRole) || UserRole.CUSTOMER,
       },
       select: {
         id: true,
@@ -106,7 +106,7 @@ export class AuthService {
             name: googleUser.name,
             googleId: googleUser.googleId,
             avatar: googleUser.avatar,
-            role: UserRole.CUSTOMER,
+            role: UserRole.CUSTOMER as UserRole,
           },
         });
       }
@@ -116,7 +116,11 @@ export class AuthService {
   }
 
   private generateTokens(user: User): TokenResponse {
-    const payload = { sub: user.id, email: user.email, role: user.role };
+    const payload = { 
+      sub: user.id, 
+      email: user.email, 
+      role: user.role as string 
+    };
 
     const accessToken = this.jwtService.sign(payload, {
       expiresIn: this.configService.get<string>('JWT_EXPIRES_IN', '7d'),
@@ -128,7 +132,7 @@ export class AuthService {
         id: user.id,
         email: user.email,
         name: user.name,
-        role: user.role,
+        role: user.role as UserRole,
         avatar: user.avatar,
       },
     };

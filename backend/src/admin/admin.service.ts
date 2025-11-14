@@ -23,7 +23,6 @@ export class AdminService {
             id: true,
             name: true,
             email: true,
-            contactNumber: true,
           },
         },
       },

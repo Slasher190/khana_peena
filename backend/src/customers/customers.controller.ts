@@ -11,7 +11,7 @@ import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
-import { AuthenticatedUser } from '../common/types/user.types';
+import type { AuthenticatedUser } from '../common/types/user.types';
 
 @Controller('customers')
 @UseGuards(JwtAuthGuard)

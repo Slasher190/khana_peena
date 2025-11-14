@@ -1,4 +1,4 @@
-import { UserRole } from '../decorators/roles.decorator';
+import { UserRole } from '@prisma/client';
 
 export interface JwtPayload {
   sub: string;
