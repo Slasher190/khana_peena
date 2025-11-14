@@ -38,23 +38,41 @@ export class ApiService {
 
   // ==================== Customers ====================
   static async getCustomerProfile<T>(): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.CUSTOMERS.PROFILE);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.PROFILE,
+    );
+    return response.data;
   }
 
   static async updateCustomerProfile<T>(data: unknown): Promise<T> {
-    return apiClient.put<T>(API_ENDPOINTS.CUSTOMERS.UPDATE_PROFILE, data);
+    const response = await apiClient.put<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.UPDATE_PROFILE,
+      data,
+    );
+    return response.data;
   }
 
   static async changePassword<T>(data: unknown): Promise<T> {
-    return apiClient.put<T>(API_ENDPOINTS.CUSTOMERS.CHANGE_PASSWORD, data);
+    const response = await apiClient.put<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.CHANGE_PASSWORD,
+      data,
+    );
+    return response.data;
   }
 
   static async getCustomerComplaints<T>(): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.CUSTOMERS.COMPLAINTS);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.COMPLAINTS,
+    );
+    return response.data;
   }
 
   static async createComplaint<T>(data: unknown): Promise<T> {
-    return apiClient.post<T>(API_ENDPOINTS.CUSTOMERS.CREATE_COMPLAINT, data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.CUSTOMERS.CREATE_COMPLAINT,
+      data,
+    );
+    return response.data;
   }
 
   // ==================== Restaurants ====================
@@ -62,28 +80,44 @@ export class ApiService {
     const queryString = params
       ? '?' + new URLSearchParams(params).toString()
       : '';
-    return apiClient.get<T>(API_ENDPOINTS.RESTAURANTS.LIST + queryString);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.RESTAURANTS.LIST + queryString,
+    );
+    return response.data;
   }
 
   static async getRestaurantById<T>(id: string): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.RESTAURANTS.BY_ID(id));
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.RESTAURANTS.BY_ID(id),
+    );
+    return response.data;
   }
 
   static async createRestaurant<T>(data: unknown): Promise<T> {
-    return apiClient.post<T>(API_ENDPOINTS.RESTAURANTS.CREATE, data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.RESTAURANTS.CREATE,
+      data,
+    );
+    return response.data;
   }
 
   static async updateRestaurant<T>(id: string, data: unknown): Promise<T> {
-    return apiClient.put<T>(API_ENDPOINTS.RESTAURANTS.UPDATE(id), data);
+    const response = await apiClient.put<ApiResponse<T>>(
+      API_ENDPOINTS.RESTAURANTS.UPDATE(id),
+      data,
+    );
+    return response.data;
   }
 
   static async updateRestaurantStatus<T>(
     id: string,
     isOnline: boolean,
   ): Promise<T> {
-    return apiClient.put<T>(API_ENDPOINTS.RESTAURANTS.UPDATE_STATUS(id), {
-      isOnline,
-    });
+    const response = await apiClient.put<ApiResponse<T>>(
+      API_ENDPOINTS.RESTAURANTS.UPDATE_STATUS(id),
+      { isOnline },
+    );
+    return response.data;
   }
 
   // ==================== Menu Items ====================
@@ -91,26 +125,29 @@ export class ApiService {
     restaurantId: string,
     data: unknown,
   ): Promise<T> {
-    return apiClient.post<T>(
+    const response = await apiClient.post<ApiResponse<T>>(
       API_ENDPOINTS.RESTAURANTS.MENU_ITEMS.CREATE(restaurantId),
       data,
     );
+    return response.data;
   }
 
   static async updateMenuItem<T>(
     menuItemId: string,
     data: unknown,
   ): Promise<T> {
-    return apiClient.put<T>(
+    const response = await apiClient.put<ApiResponse<T>>(
       API_ENDPOINTS.RESTAURANTS.MENU_ITEMS.UPDATE(menuItemId),
       data,
     );
+    return response.data;
   }
 
   static async deleteMenuItem<T>(menuItemId: string): Promise<T> {
-    return apiClient.delete<T>(
+    const response = await apiClient.delete<ApiResponse<T>>(
       API_ENDPOINTS.RESTAURANTS.MENU_ITEMS.DELETE(menuItemId),
     );
+    return response.data;
   }
 
   // ==================== Restaurant Orders ====================
@@ -119,63 +156,93 @@ export class ApiService {
     status?: string,
   ): Promise<T> {
     const queryString = status ? `?status=${status}` : '';
-    return apiClient.get<T>(
+    const response = await apiClient.get<ApiResponse<T>>(
       API_ENDPOINTS.RESTAURANTS.ORDERS.LIST(restaurantId) + queryString,
     );
+    return response.data;
   }
 
   static async updateOrderStatus<T>(
     orderId: string,
     status: string,
   ): Promise<T> {
-    return apiClient.put<T>(
+    const response = await apiClient.put<ApiResponse<T>>(
       API_ENDPOINTS.RESTAURANTS.ORDERS.UPDATE_STATUS(orderId),
       { status },
     );
+    return response.data;
   }
 
   // ==================== Orders ====================
   static async createOrder<T>(data: unknown): Promise<T> {
-    return apiClient.post<T>(API_ENDPOINTS.ORDERS.CREATE, data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.ORDERS.CREATE,
+      data,
+    );
+    return response.data;
   }
 
   static async getOrders<T>(): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.ORDERS.LIST);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.ORDERS.LIST,
+    );
+    return response.data;
   }
 
   static async getOrderById<T>(id: string): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.ORDERS.BY_ID(id));
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.ORDERS.BY_ID(id),
+    );
+    return response.data;
   }
 
   static async processPayment<T>(id: string, data: unknown): Promise<T> {
-    return apiClient.post<T>(API_ENDPOINTS.ORDERS.PAYMENT(id), data);
+    const response = await apiClient.post<ApiResponse<T>>(
+      API_ENDPOINTS.ORDERS.PAYMENT(id),
+      data,
+    );
+    return response.data;
   }
 
   static async cancelOrder<T>(id: string): Promise<T> {
-    return apiClient.delete<T>(API_ENDPOINTS.ORDERS.CANCEL(id));
+    const response = await apiClient.delete<ApiResponse<T>>(
+      API_ENDPOINTS.ORDERS.CANCEL(id),
+    );
+    return response.data;
   }
 
   // ==================== Admin ====================
   static async getPendingRestaurants<T>(): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.ADMIN.PENDING_RESTAURANTS);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.ADMIN.PENDING_RESTAURANTS,
+    );
+    return response.data;
   }
 
   static async approveRestaurant<T>(id: string, data: unknown): Promise<T> {
-    return apiClient.put<T>(
+    const response = await apiClient.put<ApiResponse<T>>(
       API_ENDPOINTS.ADMIN.APPROVE_RESTAURANT(id),
       data,
     );
+    return response.data;
   }
 
   static async getAdminComplaints<T>(): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.ADMIN.COMPLAINTS);
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.ADMIN.COMPLAINTS,
+    );
+    return response.data;
   }
 
   static async updateComplaintStatus<T>(
     id: string,
     data: unknown,
   ): Promise<T> {
-    return apiClient.put<T>(API_ENDPOINTS.ADMIN.UPDATE_COMPLAINT(id), data);
+    const response = await apiClient.put<ApiResponse<T>>(
+      API_ENDPOINTS.ADMIN.UPDATE_COMPLAINT(id),
+      data,
+    );
+    return response.data;
   }
 
   // ==================== Analytics ====================
@@ -183,23 +250,28 @@ export class ApiService {
     restaurantId: string,
     period: string,
   ): Promise<T> {
-    return apiClient.get<T>(
+    const response = await apiClient.get<ApiResponse<T>>(
       API_ENDPOINTS.ANALYTICS.REVENUE(restaurantId) + `?period=${period}`,
     );
+    return response.data;
   }
 
   static async getBestSellingDishes<T>(
     restaurantId: string,
     limit: number,
   ): Promise<T> {
-    return apiClient.get<T>(
+    const response = await apiClient.get<ApiResponse<T>>(
       API_ENDPOINTS.ANALYTICS.BEST_SELLING(restaurantId) +
         `?limit=${limit}`,
     );
+    return response.data;
   }
 
   static async getBusiestTimes<T>(restaurantId: string): Promise<T> {
-    return apiClient.get<T>(API_ENDPOINTS.ANALYTICS.BUSIEST_TIMES(restaurantId));
+    const response = await apiClient.get<ApiResponse<T>>(
+      API_ENDPOINTS.ANALYTICS.BUSIEST_TIMES(restaurantId),
+    );
+    return response.data;
   }
 }
 
