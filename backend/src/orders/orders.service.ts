@@ -130,8 +130,26 @@ export class OrdersService {
       },
     });
 
-    // Emit order created event
-    this.eventEmitter.emit('order.created', new OrderCreatedEvent(order));
+    // Emit domain event
+    this.eventEmitter.emit(
+      'OrderCreated',
+      new OrderCreatedEvent(order, {
+        customerId,
+        restaurantId,
+      }),
+    );
+
+    // Log to audit trail
+    await this.auditService.logCreate(
+      'ORDER',
+      order.id,
+      order,
+      customerId,
+      undefined,
+      { restaurantId },
+    );
+
+    this.logger.log(`Order created: ${order.id} by customer: ${customerId}`);
 
     return order;
   }
