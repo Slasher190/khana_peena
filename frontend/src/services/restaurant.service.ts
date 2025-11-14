@@ -1,5 +1,8 @@
-import { apiClient } from '@/lib/api-client';
-import { ApiResponse, Restaurant, MenuItem, CuisineType } from '@/types';
+/**
+ * Restaurant Service - Uses centralized ApiService
+ */
+import { ApiService } from './api.service';
+import { Restaurant, MenuItem, CuisineType } from '@/types';
 
 interface RestaurantFilterDto {
   search?: string;
@@ -12,23 +15,21 @@ export const restaurantService = {
   getRestaurants: async (
     filters?: RestaurantFilterDto,
   ): Promise<Restaurant[]> => {
-    const params = new URLSearchParams();
-    if (filters?.search) params.append('search', filters.search);
-    if (filters?.cuisine) params.append('cuisine', filters.cuisine);
-    if (filters?.rating) params.append('rating', filters.rating.toString());
-    if (filters?.city) params.append('city', filters.city);
+    const params: Record<string, string> = {};
+    if (filters?.search) params.search = filters.search;
+    if (filters?.cuisine) params.cuisine = filters.cuisine;
+    if (filters?.rating) params.rating = filters.rating.toString();
+    if (filters?.city) params.city = filters.city;
 
-    const response = await apiClient.get<Restaurant[]>(
-      `/restaurants?${params.toString()}`,
-    );
-    return response;
+    return ApiService.getRestaurants<Restaurant[]>(params);
   },
 
-  getRestaurantById: async (id: string): Promise<Restaurant & { menuItems: MenuItem[] }> => {
-    const response = await apiClient.get<Restaurant & { menuItems: MenuItem[] }>(
-      `/restaurants/${id}`,
+  getRestaurantById: async (
+    id: string,
+  ): Promise<Restaurant & { menuItems: MenuItem[] }> => {
+    return ApiService.getRestaurantById<Restaurant & { menuItems: MenuItem[] }>(
+      id,
     );
-    return response;
   },
 };
 

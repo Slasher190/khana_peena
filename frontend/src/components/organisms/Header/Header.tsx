@@ -14,7 +14,8 @@ export const Header: React.FC = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      const { authService } = await import('@/services');
+      await authService.logout();
       logout();
       window.location.href = '/';
     } catch (error) {

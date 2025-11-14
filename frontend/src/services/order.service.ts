@@ -1,5 +1,8 @@
-import { apiClient } from '@/lib/api-client';
-import { ApiResponse, Order } from '@/types';
+/**
+ * Order Service - Uses centralized ApiService
+ */
+import { ApiService } from './api.service';
+import { Order } from '@/types';
 
 interface CreateOrderDto {
   restaurantId: string;
@@ -18,34 +21,26 @@ interface ProcessPaymentDto {
 
 export const orderService = {
   createOrder: async (data: CreateOrderDto): Promise<Order> => {
-    const response = await apiClient.post<Order>('/orders', data);
-    return response;
+    return ApiService.createOrder<Order>(data);
   },
 
   processPayment: async (
     orderId: string,
     data: ProcessPaymentDto,
   ): Promise<Order> => {
-    const response = await apiClient.post<Order>(
-      `/orders/${orderId}/pay`,
-      data,
-    );
-    return response;
+    return ApiService.processPayment<Order>(orderId, data);
   },
 
   getMyOrders: async (): Promise<Order[]> => {
-    const response = await apiClient.get<Order[]>('/orders');
-    return response;
+    return ApiService.getOrders<Order[]>();
   },
 
   getOrderById: async (id: string): Promise<Order> => {
-    const response = await apiClient.get<Order>(`/orders/${id}`);
-    return response;
+    return ApiService.getOrderById<Order>(id);
   },
 
   cancelOrder: async (id: string): Promise<Order> => {
-    const response = await apiClient.delete<Order>(`/orders/${id}`);
-    return response;
+    return ApiService.cancelOrder<Order>(id);
   },
 };
 

@@ -1,4 +1,7 @@
-import { apiClient } from '@/lib/api-client';
+/**
+ * Auth Service - Uses centralized ApiService
+ */
+import { ApiService } from './api.service';
 import { ApiResponse, User } from '@/types';
 
 interface RegisterDto {
@@ -19,30 +22,22 @@ interface AuthResponse {
 
 export const authService = {
   register: async (data: RegisterDto): Promise<AuthResponse> => {
-    const response = await apiClient.post<ApiResponse<AuthResponse>>(
-      '/auth/register',
-      data,
-    );
-    return response.data;
+    const response = await ApiService.register<{ user: User }>(data);
+    return (response as ApiResponse<{ user: User }>).data;
   },
 
   login: async (data: LoginDto): Promise<AuthResponse> => {
-    const response = await apiClient.post<ApiResponse<AuthResponse>>(
-      '/auth/login',
-      data,
-    );
-    return response.data;
+    const response = await ApiService.login<{ user: User }>(data);
+    return (response as ApiResponse<{ user: User }>).data;
   },
 
   logout: async (): Promise<void> => {
-    await apiClient.post('/auth/logout');
+    await ApiService.logout();
   },
 
   getProfile: async (): Promise<User> => {
-    const response = await apiClient.get<ApiResponse<{ user: User }>>(
-      '/auth/me',
-    );
-    return response.data.user;
+    const response = await ApiService.getProfile<{ user: User }>();
+    return (response as ApiResponse<{ user: User }>).data.user;
   },
 };
 
