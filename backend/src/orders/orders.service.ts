@@ -49,7 +49,11 @@ export class OrdersService {
 
     // Validate menu items and calculate total
     let totalAmount = 0;
-    const orderItems = [];
+    const orderItems: Array<{
+      menuItemId: string;
+      quantity: number;
+      price: number;
+    }> = [];
 
     for (const item of items) {
       const menuItem = restaurant.menuItems.find(
@@ -68,7 +72,7 @@ export class OrdersService {
       orderItems.push({
         menuItemId: item.menuItemId,
         quantity: item.quantity,
-        price: menuItem.price,
+        price: Number(menuItem.price),
       });
     }
 

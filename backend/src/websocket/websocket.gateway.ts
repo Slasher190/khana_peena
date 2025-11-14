@@ -12,6 +12,7 @@ import { UseGuards } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { JwtPayload } from '../common/types/user.types';
+import { UserRole } from '../common/decorators/roles.decorator';
 
 interface AuthenticatedSocket extends Socket {
   userId?: string;
@@ -58,7 +59,7 @@ export class OrdersGateway
       client.join(`user:${payload.sub}`);
       
       // If restaurant owner, join restaurant room
-      if (payload.role === 'RESTAURANT') {
+      if (payload.role === UserRole.RESTAURANT) {
         client.join(`restaurant:${payload.sub}`);
       }
 

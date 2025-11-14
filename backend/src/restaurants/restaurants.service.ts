@@ -10,7 +10,7 @@ import { UpdateRestaurantDto } from './dto/update-restaurant.dto';
 import { CreateMenuItemDto } from './dto/create-menu-item.dto';
 import { UpdateMenuItemDto } from './dto/update-menu-item.dto';
 import { RestaurantFilterDto } from './dto/restaurant-filter.dto';
-import { RestaurantStatus, OrderStatus } from '@prisma/client';
+import { RestaurantStatus, OrderStatus, CuisineType, Prisma } from '@prisma/client';
 import { AuthenticatedUser } from '../common/types/user.types';
 import { UserRole } from '../common/decorators/roles.decorator';
 
@@ -55,7 +55,7 @@ export class RestaurantsService {
       cuisineType?: CuisineType;
       rating?: { gte?: number };
       city?: string;
-      OR?: Array<{ name?: { contains: string }; description?: { contains: string } }>;
+      OR?: Array<{ name?: { contains: string; mode?: Prisma.QueryMode }; description?: { contains: string; mode?: Prisma.QueryMode } }>;
       isOnline?: boolean;
     } = {
       status: RestaurantStatus.APPROVED,
@@ -76,8 +76,8 @@ export class RestaurantsService {
 
     if (filterDto.search) {
       where.OR = [
-        { name: { contains: filterDto.search, mode: 'insensitive' } },
-        { description: { contains: filterDto.search, mode: 'insensitive' } },
+        { name: { contains: filterDto.search, mode: Prisma.QueryMode.insensitive } },
+        { description: { contains: filterDto.search, mode: Prisma.QueryMode.insensitive } },
       ];
     }
 

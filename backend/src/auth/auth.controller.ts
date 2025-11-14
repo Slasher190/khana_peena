@@ -15,7 +15,7 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { ConfigService } from '@nestjs/config';
-import { AuthenticatedUser } from '../common/types/user.types';
+import type { AuthenticatedUser } from '../common/types/user.types';
 import { GoogleUser } from '../common/types/google.types';
 
 interface AuthenticatedRequest extends Request {

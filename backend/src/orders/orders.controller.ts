@@ -11,7 +11,7 @@ import {
 import { OrdersService } from './orders.service';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-import { AuthenticatedUser } from '../common/types/user.types';
+import type { AuthenticatedUser } from '../common/types/user.types';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { ProcessPaymentDto } from './dto/process-payment.dto';
 import { OrderStatus } from '@prisma/client';
