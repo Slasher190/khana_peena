@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { useAuthStore } from '@/store/auth-store';
 import { orderService } from '@/services';
 import { Order, OrderStatus } from '@/types';
 import { Card, CardContent } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { Clock, CheckCircle, XCircle, Package } from 'lucide-react';
+import { Clock, CheckCircle, XCircle, Package, ShoppingBag } from 'lucide-react';
 
 const statusConfig: Record<OrderStatus, { label: string; color: string; icon: React.ReactNode }> = {
   PLACED: { label: 'Placed', color: 'bg-blue-100 text-blue-700', icon: <Clock className="h-4 w-4" /> },
@@ -20,14 +20,11 @@ const statusConfig: Record<OrderStatus, { label: string; color: string; icon: Re
 
 export default function OrdersPage() {
   const router = useRouter();
-  const { isAuthenticated } = useAuthStore();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Authentication is handled by layout
     loadOrders();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadOrders = async () => {
@@ -46,7 +43,11 @@ export default function OrdersPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-center items-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+            className="w-16 h-16 border-4 border-orange-200 border-t-orange-600 rounded-full"
+          />
         </div>
       </div>
     );
@@ -54,82 +55,104 @@ export default function OrdersPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">My Orders</h1>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-8"
+      >
+        <h1 className="text-4xl font-bold text-gray-900 mb-2">My Orders</h1>
+        <p className="text-gray-600">Track and manage your orders</p>
+      </motion.div>
 
       {orders.length === 0 ? (
-        <div className="text-center py-20">
-          <Package className="h-24 w-24 text-gray-300 mx-auto mb-4" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-20"
+        >
+          <div className="inline-flex items-center justify-center p-6 bg-gradient-to-br from-orange-100 to-red-100 rounded-2xl mb-6">
+            <ShoppingBag className="h-16 w-16 text-orange-600" />
+          </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">No orders yet</h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-lg text-gray-600 mb-8">
             Start ordering from your favorite restaurants!
           </p>
-          <Button variant="primary" onClick={() => router.push('/restaurants')}>
+          <Button variant="primary" size="lg" onClick={() => router.push('/restaurants')}>
             Browse Restaurants
           </Button>
-        </div>
+        </motion.div>
       ) : (
         <div className="space-y-4">
-          {orders.map((order) => {
+          {orders.map((order, index) => {
             const status = statusConfig[order.status];
             return (
-              <Card
+              <motion.div
                 key={order.id}
-                onClick={() => router.push(`/orders/${order.id}`)}
-                className="cursor-pointer hover:shadow-lg transition-shadow"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
               >
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-lg font-semibold text-gray-900">
-                          {order.restaurant?.name || 'Restaurant'}
-                        </h3>
-                        <span
-                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${status.color}`}
-                        >
-                          {status.icon}
-                          {status.label}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-600 mb-2">
-                        Order #{order.id.slice(0, 8).toUpperCase()}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {order.items?.length || 0} items • ₹{Number(order.totalAmount).toFixed(2)}
-                      </p>
-                      <p className="text-xs text-gray-500 mt-2">
-                        {new Date(order.createdAt).toLocaleString()}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <div className="text-right">
-                        <p className="text-lg font-bold text-gray-900">
-                          ₹{Number(order.totalAmount).toFixed(2)}
+                <Card
+                  onClick={() => router.push(`/orders/${order.id}`)}
+                  className="cursor-pointer"
+                >
+                  <CardContent className="p-6">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-3">
+                          <h3 className="text-xl font-bold text-gray-900">
+                            {order.restaurant?.name || 'Restaurant'}
+                          </h3>
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold ${status.color}`}
+                          >
+                            {status.icon}
+                            {status.label}
+                          </span>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2 font-medium">
+                          Order #{order.id.slice(0, 8).toUpperCase()}
                         </p>
-                        <p
-                          className={`text-xs font-medium ${
-                            order.paymentStatus === 'COMPLETED'
-                              ? 'text-green-600'
-                              : 'text-yellow-600'
-                          }`}
-                        >
-                          {order.paymentStatus}
+                        <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                          <span>{order.items?.length || 0} items</span>
+                          <span>•</span>
+                          <span className="font-semibold text-gray-900">
+                            ₹{Number(order.totalAmount).toFixed(2)}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 mt-3">
+                          {new Date(order.createdAt).toLocaleString()}
                         </p>
                       </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          router.push(`/orders/${order.id}`);
-                        }}
-                      >
-                        View Details
-                      </Button>
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div className="text-right">
+                          <p className="text-2xl font-bold text-gray-900 mb-1">
+                            ₹{Number(order.totalAmount).toFixed(2)}
+                          </p>
+                          <p
+                            className={`text-xs font-semibold px-2 py-1 rounded-lg ${
+                              order.paymentStatus === 'COMPLETED'
+                                ? 'bg-green-100 text-green-700'
+                                : 'bg-yellow-100 text-yellow-700'
+                            }`}
+                          >
+                            {order.paymentStatus}
+                          </p>
+                        </div>
+                        <Button
+                          variant="outline"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/orders/${order.id}`);
+                          }}
+                        >
+                          View Details
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </motion.div>
             );
           })}
         </div>
@@ -137,4 +160,3 @@ export default function OrdersPage() {
     </div>
   );
 }
-

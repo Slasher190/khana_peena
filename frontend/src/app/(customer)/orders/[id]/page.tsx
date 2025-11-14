@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth-store';
 import { orderService } from '@/services';
@@ -8,7 +9,7 @@ import { Order, OrderStatus } from '@/types';
 import { useSocket } from '@/hooks/useSocket';
 import { Card, CardContent, CardHeader } from '@/components/atoms/Card';
 import { Button } from '@/components/atoms/Button';
-import { MapPin, Clock, CheckCircle, XCircle, Package } from 'lucide-react';
+import { MapPin, Clock, CheckCircle, XCircle, Package, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 
 const statusConfig: Record<OrderStatus, { label: string; color: string; icon: React.ReactNode }> = {
@@ -28,18 +29,16 @@ export default function OrderDetailPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Real-time order status updates
   useSocket({
     onOrderStatusUpdate: (data) => {
       if (data.orderId === orderId) {
-        loadOrder(); // Reload order when status updates
+        loadOrder();
       }
     },
     enabled: isAuthenticated && !!orderId,
   });
 
   useEffect(() => {
-    // Authentication is handled by layout
     loadOrder();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderId]);
@@ -72,7 +71,11 @@ export default function OrderDetailPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-center items-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+            className="w-16 h-16 border-4 border-orange-200 border-t-orange-600 rounded-full"
+          />
         </div>
       </div>
     );
@@ -81,9 +84,21 @@ export default function OrderDetailPage() {
   if (!order) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="text-center py-20">
-          <p className="text-gray-500 text-lg">Order not found</p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-20"
+        >
+          <div className="inline-flex items-center justify-center p-6 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl mb-6">
+            <Package className="w-16 h-16 text-gray-400" />
+          </div>
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Order not found</h3>
+          <p className="text-gray-600 mb-6">The order you're looking for doesn't exist.</p>
+          <Button variant="primary" onClick={() => router.push('/orders')}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Orders
+          </Button>
+        </motion.div>
       </div>
     );
   }
@@ -93,134 +108,169 @@ export default function OrderDetailPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="mb-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-6"
+      >
         <Button variant="ghost" onClick={() => router.back()}>
-          ← Back to Orders
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Orders
         </Button>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-gray-900">Order Details</h1>
-                <span
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${status.color}`}
-                >
-                  {status.icon}
-                  {status.label}
-                </span>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <p className="text-sm text-gray-600">Order ID</p>
-                <p className="font-semibold text-gray-900">{order.id}</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600">Restaurant</p>
-                <p className="font-semibold text-gray-900">
-                  {order.restaurant?.name || 'N/A'}
-                </p>
-              </div>
-              {order.deliveryAddress && (
-                <div>
-                  <p className="text-sm text-gray-600 flex items-center gap-1">
-                    <MapPin className="h-4 w-4" />
-                    Delivery Address
-                  </p>
-                  <p className="font-semibold text-gray-900">{order.deliveryAddress}</p>
-                </div>
-              )}
-              <div>
-                <p className="text-sm text-gray-600">Ordered On</p>
-                <p className="font-semibold text-gray-900">
-                  {new Date(order.createdAt).toLocaleString()}
-                </p>
-              </div>
-              {order.notes && (
-                <div>
-                  <p className="text-sm text-gray-600">Notes</p>
-                  <p className="text-gray-900">{order.notes}</p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <h2 className="text-xl font-bold text-gray-900">Order Items</h2>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {order.items?.map((item) => (
-                  <div key={item.id} className="flex gap-4">
-                    {item.menuItem?.imageUrl && (
-                      <div className="relative h-20 w-20 flex-shrink-0 rounded-lg overflow-hidden">
-                        <Image
-                          src={item.menuItem.imageUrl}
-                          alt={item.menuItem.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900">
-                        {item.menuItem?.name || 'Item'}
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        Quantity: {item.quantity} × ₹{Number(item.price).toFixed(2)}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-semibold text-gray-900">
-                        ₹{(Number(item.price) * item.quantity).toFixed(2)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {canCancel && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
             <Card>
-              <CardContent className="p-6">
-                <Button
-                  variant="danger"
-                  className="w-full"
-                  onClick={handleCancelOrder}
-                >
-                  Cancel Order
-                </Button>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <h1 className="text-3xl font-bold text-gray-900">Order Details</h1>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold ${status.color}`}
+                  >
+                    {status.icon}
+                    {status.label}
+                  </span>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <p className="text-sm font-semibold text-gray-600 mb-1">Order ID</p>
+                  <p className="font-bold text-gray-900">{order.id}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-gray-600 mb-1">Restaurant</p>
+                  <p className="font-bold text-gray-900">
+                    {order.restaurant?.name || 'N/A'}
+                  </p>
+                </div>
+                {order.deliveryAddress && (
+                  <div>
+                    <p className="text-sm font-semibold text-gray-600 flex items-center gap-1.5 mb-1">
+                      <MapPin className="h-4 w-4" />
+                      Delivery Address
+                    </p>
+                    <p className="font-semibold text-gray-900">{order.deliveryAddress}</p>
+                  </div>
+                )}
+                <div>
+                  <p className="text-sm font-semibold text-gray-600 mb-1">Ordered On</p>
+                  <p className="font-semibold text-gray-900">
+                    {new Date(order.createdAt).toLocaleString()}
+                  </p>
+                </div>
+                {order.notes && (
+                  <div>
+                    <p className="text-sm font-semibold text-gray-600 mb-1">Notes</p>
+                    <p className="text-gray-900">{order.notes}</p>
+                  </div>
+                )}
               </CardContent>
             </Card>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <Card>
+              <CardHeader>
+                <h2 className="text-2xl font-bold text-gray-900">Order Items</h2>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {order.items?.map((item, index) => (
+                    <motion.div
+                      key={item.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 + index * 0.05 }}
+                      className="flex gap-4 p-4 bg-gray-50 rounded-xl"
+                    >
+                      {item.menuItem?.imageUrl && (
+                        <div className="relative h-20 w-20 flex-shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-orange-100 to-red-100">
+                          <Image
+                            src={item.menuItem.imageUrl}
+                            alt={item.menuItem.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="flex-1">
+                        <h3 className="font-bold text-gray-900 text-lg">
+                          {item.menuItem?.name || 'Item'}
+                        </h3>
+                        <p className="text-sm text-gray-600 mt-1">
+                          Quantity: {item.quantity} × ₹{Number(item.price).toFixed(2)}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold text-gray-900 text-lg">
+                          ₹{(Number(item.price) * item.quantity).toFixed(2)}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {canCancel && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <Card>
+                <CardContent className="p-6">
+                  <Button
+                    variant="danger"
+                    size="lg"
+                    className="w-full"
+                    onClick={handleCancelOrder}
+                  >
+                    Cancel Order
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
           )}
         </div>
 
-        <div className="lg:col-span-1">
-          <Card className="sticky top-20">
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+          className="lg:col-span-1"
+        >
+          <Card className="sticky top-20 shadow-xl">
             <CardHeader>
-              <h2 className="text-xl font-bold text-gray-900">Order Summary</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Order Summary</h2>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
-                  <span>₹{Number(order.totalAmount).toFixed(2)}</span>
+                  <span className="font-semibold">₹{Number(order.totalAmount).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>Delivery Fee</span>
-                  <span>₹50.00</span>
+                  <span className="font-semibold">₹50.00</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
-                  <span>Tax</span>
-                  <span>₹{(Number(order.totalAmount) * 0.18).toFixed(2)}</span>
+                  <span>Tax (18%)</span>
+                  <span className="font-semibold">₹{(Number(order.totalAmount) * 0.18).toFixed(2)}</span>
                 </div>
-                <div className="border-t pt-2 mt-2">
-                  <div className="flex justify-between text-lg font-bold text-gray-900">
+                <div className="border-t border-gray-200 pt-3 mt-3">
+                  <div className="flex justify-between text-2xl font-bold text-gray-900">
                     <span>Total</span>
                     <span>
                       ₹{(Number(order.totalAmount) + 50 + Number(order.totalAmount) * 0.18).toFixed(2)}
@@ -229,12 +279,12 @@ export default function OrderDetailPage() {
                 </div>
               </div>
               <div className="pt-4 border-t">
-                <p className="text-sm text-gray-600 mb-1">Payment Status</p>
+                <p className="text-sm font-semibold text-gray-600 mb-2">Payment Status</p>
                 <p
-                  className={`font-semibold ${
+                  className={`font-bold text-lg px-3 py-2 rounded-lg ${
                     order.paymentStatus === 'COMPLETED'
-                      ? 'text-green-600'
-                      : 'text-yellow-600'
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-yellow-100 text-yellow-700'
                   }`}
                 >
                   {order.paymentStatus}
@@ -242,9 +292,8 @@ export default function OrderDetailPage() {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
 }
-

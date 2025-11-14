@@ -21,7 +21,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ isLoading: true });
       const user = await authService.getProfile();
       set({ user, isAuthenticated: true, isLoading: false });
-    } catch (error) {
+    } catch {
       // User not authenticated or token expired
       set({ user: null, isAuthenticated: false, isLoading: false });
     }

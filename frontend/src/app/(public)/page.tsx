@@ -49,7 +49,7 @@ export default function HomePage() {
         transition={{ duration: 0.5 }}
         className="mb-12 text-center"
       >
-        <div className="inline-flex items-center justify-center p-4 bg-gradient-to-br from-orange-100 to-red-100 rounded-2xl mb-6">
+        <div className="inline-flex items-center justify-center p-4 bg-linear-to-br from-orange-100 to-red-100 rounded-2xl mb-6">
           <UtensilsCrossed className="w-12 h-12 text-orange-600" />
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
@@ -103,7 +103,7 @@ export default function HomePage() {
           animate={{ opacity: 1 }}
           className="text-center py-20"
         >
-          <div className="inline-flex items-center justify-center p-4 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl mb-4">
+          <div className="inline-flex items-center justify-center p-4 bg-linear-to-br from-gray-100 to-gray-200 rounded-2xl mb-4">
             <Search className="w-12 h-12 text-gray-400" />
           </div>
           <h3 className="text-xl font-bold text-gray-900 mb-2">

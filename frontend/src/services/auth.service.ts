@@ -2,7 +2,7 @@
  * Auth Service - Uses centralized ApiService
  */
 import { ApiService } from './api.service';
-import { ApiResponse, User } from '@/types';
+import { User } from '@/types';
 
 interface RegisterDto {
   email: string;
