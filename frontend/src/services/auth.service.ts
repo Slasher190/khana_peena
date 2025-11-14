@@ -28,9 +28,10 @@ export const authService = {
   },
 
   login: async (data: LoginDto): Promise<AuthResponse> => {
-    // ApiService.login already extracts data from ApiResponse
+    // ApiService.login returns { user: User } directly (data extracted from ApiResponse)
     const response = await ApiService.login<{ user: User }>(data);
-    return response as AuthResponse;
+    // Response is already { user: User }, so return it directly
+    return { user: response.user };
   },
 
   logout: async (): Promise<void> => {

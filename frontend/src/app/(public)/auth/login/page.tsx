@@ -42,11 +42,18 @@ export default function LoginPage() {
   const onSubmit = async (data: LoginFormData) => {
     try {
       const response = await authService.login(data);
-      setUser(response.user);
-      router.push(redirect);
+      if (response && response.user) {
+        setUser(response.user);
+        router.push(redirect);
+      } else {
+        throw new Error('Invalid response from server');
+      }
     } catch (error) {
       console.error('Login error:', error);
-      alert('Login failed. Please check your credentials.');
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : 'Login failed. Please check your credentials.';
+      alert(errorMessage);
     }
   };
 
