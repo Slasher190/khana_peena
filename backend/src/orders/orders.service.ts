@@ -3,6 +3,7 @@ import {
   NotFoundException,
   BadRequestException,
   ForbiddenException,
+  Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -12,12 +13,16 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { OrderCreatedEvent } from '../common/events/order-created.event';
 import { PaymentCompletedEvent } from '../common/events/payment-completed.event';
 import { OrderStatusUpdatedEvent } from '../common/events/order-status-updated.event';
+import { AuditService } from '../common/audit/audit.service';
 
 @Injectable()
 export class OrdersService {
+  private readonly logger = new Logger(OrdersService.name);
+
   constructor(
-    private prisma: PrismaService,
-    private eventEmitter: EventEmitter2,
+    private readonly prisma: PrismaService,
+    private readonly eventEmitter: EventEmitter2,
+    private readonly auditService: AuditService,
   ) {}
 
   async createOrder(customerId: string, createOrderDto: CreateOrderDto) {

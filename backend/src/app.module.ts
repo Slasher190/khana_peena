@@ -9,6 +9,7 @@ import { OrdersModule } from './orders/orders.module';
 import { AdminModule } from './admin/admin.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { WebSocketModule } from './websocket/websocket.module';
+import { AuditModule } from './common/audit/audit.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -27,6 +28,7 @@ import { AppService } from './app.service';
     AdminModule,
     AnalyticsModule,
     WebSocketModule,
+    AuditModule,
   ],
   controllers: [AppController],
   providers: [AppService],

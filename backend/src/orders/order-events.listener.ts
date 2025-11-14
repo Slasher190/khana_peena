@@ -13,7 +13,7 @@ export class OrderEventsListener {
     private prisma: PrismaService,
   ) {}
 
-  @OnEvent('order.created')
+  @OnEvent('OrderCreated')
   async handleOrderCreated(event: OrderCreatedEvent) {
     const order = event.order;
 
@@ -35,7 +35,7 @@ export class OrderEventsListener {
     );
   }
 
-  @OnEvent('order.status.updated')
+  @OnEvent('OrderStatusUpdated')
   async handleOrderStatusUpdated(event: OrderStatusUpdatedEvent) {
     const { orderId, status, customerId } = event;
 
@@ -43,7 +43,7 @@ export class OrderEventsListener {
     this.ordersGateway.notifyOrderStatusUpdate(orderId, customerId, status);
   }
 
-  @OnEvent('payment.completed')
+  @OnEvent('PaymentCompleted')
   async handlePaymentCompleted(event: PaymentCompletedEvent) {
     const { orderId } = event;
 

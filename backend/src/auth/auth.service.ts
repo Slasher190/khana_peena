@@ -45,7 +45,7 @@ export class AuthService {
         email,
         password: hashedPassword,
         name,
-        role: (role as UserRole) || UserRole.CUSTOMER,
+        role: (role as unknown as UserRole) || UserRole.CUSTOMER,
       },
       select: {
         id: true,
