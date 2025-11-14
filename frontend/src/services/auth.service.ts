@@ -22,13 +22,15 @@ interface AuthResponse {
 
 export const authService = {
   register: async (data: RegisterDto): Promise<AuthResponse> => {
+    // ApiService.register already extracts data from ApiResponse
     const response = await ApiService.register<{ user: User }>(data);
-    return (response as ApiResponse<{ user: User }>).data;
+    return response as AuthResponse;
   },
 
   login: async (data: LoginDto): Promise<AuthResponse> => {
+    // ApiService.login already extracts data from ApiResponse
     const response = await ApiService.login<{ user: User }>(data);
-    return (response as ApiResponse<{ user: User }>).data;
+    return response as AuthResponse;
   },
 
   logout: async (): Promise<void> => {
