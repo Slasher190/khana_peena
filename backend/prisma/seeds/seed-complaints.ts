@@ -10,6 +10,20 @@ export async function seedComplaints(
 ) {
   console.log('🌱 Seeding complaints...');
 
+  // Check if complaints already exist
+  const existingComplaints = await prisma.complaint.findMany({
+    where: {
+      customerId: {
+        in: customers.map((c) => c.id),
+      },
+    },
+  });
+
+  if (existingComplaints.length > 0) {
+    console.log(`ℹ️  ${existingComplaints.length} complaints already exist, skipping complaint seeding...`);
+    return existingComplaints;
+  }
+
   const complaints: Array<unknown> = [];
   const complaintSubjects = [
     'Late Delivery',
